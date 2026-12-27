@@ -463,7 +463,7 @@ window.DERSLER = [
     ],
     "a": 0,
     "k": "Paketler üretim bandındaki kutular gibi ilerler: ilki ikinci bağlantıdayken ikincisi birinci bağlantıdadır (**pipelining**). Bu yüzden toplam süre paket başına baştan sayılmaz.\n\nİlk paket yolun tamamını bekler. Sonrakiler onun arkasından **birer iletim süresi** arayla gelir.",
-    "x": "Farklı sayılarla örnek\nİletim 5 ms, ilk paket 17 ms'de vardı\n2. paket: 17 + 5 = 22 ms\n3. paket: 22 + 5 = 27 ms",
+    "x": "Farklı sayılarla örnek\nİletim 5 ms, yayılma 1 ms, üç hat\nİlk paket: 3 × (5 + 1) = 18 ms\n2. paket: 18 + 5 = 23 ms\n3. paket: 23 + 5 = 28 ms",
     "r": "n. paket = ilk paket + (n − 1) × iletim süresi.",
     "s": "Aralık 35 − 27 = 8 ms, yani bir iletim süresi. 35 + 8 = 43 ms. 81 ms, 27'yi üçle çarpan yanlış hesaptır.",
     "p": 78

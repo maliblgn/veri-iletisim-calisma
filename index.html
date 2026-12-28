@@ -131,6 +131,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 #lessons .chan+h2{margin-top:3.25rem}
 h2+.chan{border-top-color:var(--ink)}
 .chan .go{display:grid;grid-template-columns:3.6rem 1fr;align-items:center;min-height:56px}
+.chan .go.plain{grid-template-columns:1fr}
 .chan .no{font:500 1.9rem/1 var(--mono);letter-spacing:-.06em}
 .chan strong{font-size:1.15rem;font-weight:700;line-height:1.3;letter-spacing:-.01em}
 .chan .go:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
@@ -216,11 +217,13 @@ dl{margin:0}
   </div>
 </main>
 
-<script src="sorular.js?v=3"></script>
-<script src="sekiller.js?v=3"></script>
+<script src="sorular.js?v=4"></script>
+<script src="sekiller.js?v=4"></script>
 <script>
 const $=id=>document.getElementById(id), L='ABCDE', KEY='veri-iletisim-final';
 const ALL={}; DERSLER.forEach(d=>d.qs.forEach((q,i)=>ALL[d.d+'-'+(i+1)]={...q,d:d.d,n:i+1}));
+// Questions asked in the midterm, in exam order. They share their answers with the lessons.
+const VIZE='1-1 1-3 1-5 1-7 2-2 2-4 2-7 2-12 3-6 3-8 3-11 3-13 4-2 4-5 4-9 4-11 5-4 5-8 5-9 5-14 6-3 6-4 6-6 6-11 6-13'.split(' ');
 const NAME=Object.fromEntries(DERSLER.map(d=>[d.d,d.name]));
 
 let st={ans:{},pos:{},time:{},hide:false};
@@ -235,11 +238,13 @@ const rich=s=>s.split('\n\n').map(p=>'<p>'+esc(p).replace(/\*\*(.+?)\*\*/g,'<b>$
 const two=n=>String(n).padStart(2,'0');
 const clock=s=>two(Math.floor(s/60))+':'+two(s%60);
 const lessonIds=d=>Object.keys(ALL).filter(k=>ALL[k].d===d);
-const ids=()=>set==='wrong'?wrongList:lessonIds(set);
+const ids=()=>set==='wrong'?wrongList:listOf(set);
+const listOf=t=>t==='vize'?VIZE:lessonIds(t);
+const setOf=v=>/^\d+$/.test(v)?+v:v;
 const status=id=>st.ans[id]===undefined||again.has(id)?'':st.ans[id]===ALL[id].a?'good':'bad';
 const allWrong=()=>Object.keys(ALL).filter(k=>st.ans[k]!==undefined&&st.ans[k]!==ALL[k].a);
 const at=()=>st.pos[set]||0;
-const setName=()=>set==='wrong'?'Yanlışlarım':NAME[set];
+const setName=()=>set==='wrong'?'Yanlışlarım':set==='vize'?'Vizede çıkan sorular':NAME[set];
 
 function show(v){
   view=v; armed=false; $('jump').open=false;
@@ -256,9 +261,12 @@ function drawHome(){
   const w=allWrong().length;
   $('resetAll').textContent='Tüm cevapları sıfırla'; $('resetAll').hidden=!Object.keys(st.ans).length;
   $('wrongs').textContent=`Yanlışlarımı çöz (${w})`; $('wrongs').hidden=!w;
-  $('lessons').innerHTML=DERSLER.map(d=>{
-    const head={1:'Vize konuları',7:'Final konuları'}[d.d], l=lessonIds(d.d), n=l.filter(k=>st.ans[k]!==undefined).length;
-    return `${head?`<h2>${head}</h2>`:''}<div class="chan"><button class="go" data-set="${d.d}"><span class="no">${two(d.d)}</span><strong>${d.name}</strong></button><div class="sig">${signal(l)}</div><span class="mono" aria-label="${n}/15 çözüldü">${n} / 15</span></div>`}).join('');
+  const row=(t,name,no)=>{
+    const l=listOf(t), n=l.filter(k=>st.ans[k]!==undefined).length;
+    return `<div class="chan" data-list="${t}"><button class="go${no?'':' plain'}" data-set="${t}">${no?`<span class="no">${no}</span>`:''}<strong>${name}</strong></button><div class="sig">${signal(l)}</div><span class="mono" aria-label="${n}/${l.length} çözüldü">${n} / ${l.length}</span></div>`};
+  const lessons=(from,to)=>DERSLER.filter(d=>d.d>=from&&d.d<=to).map(d=>row(d.d,d.name,two(d.d))).join('');
+  $('lessons').innerHTML='<h2>Vizede çıkan sorular</h2>'+row('vize','25 soru, sınavdaki sırayla')
+    +'<h2>Vize konuları</h2>'+lessons(1,6)+'<h2>Final konuları</h2>'+lessons(7,11);
 }
 function signal(list){
   const Y={good:6,bad:50,'':28}; let d='', prev;
@@ -272,7 +280,7 @@ function drawCode(){
   $('code').innerHTML=`<svg viewBox="0 0 32 50" preserveAspectRatio="none" role="img" aria-label="VERI kelimesinin Manchester kodlu sinyali"><path d="${d}"/></svg><div class="letters" aria-hidden="true">${b.map((x,i)=>`<div><b>${w[i]}</b><span>${x}</span></div>`).join('')}</div><p>VERI kelimesinin ASCII bitleri, Manchester koduyla.</p>`;
 }
 function drawQuiz(){
-  $('resetSet').textContent='Bu dersi sıfırla';
+  $('resetSet').textContent=set==='vize'?'Bu soruları sıfırla':'Bu dersi sıfırla';
   $('resetSet').hidden=set==='wrong'||!ids().some(k=>st.ans[k]!==undefined);
   const list=ids(), i=at(), id=list[i], q=ALL[id], s=status(id), last=i===list.length-1;
   progress(list.filter(status).length,list.length);
@@ -298,7 +306,7 @@ function drawSum(){
   $('sumSig').innerHTML=signal(list);
   $('sumTitle').textContent=setName()+': sonuç';
   $('facts').innerHTML=[['Doğru',n('good').length],['Yanlış',bad.length],['Boş',empty.length],['Süre',clock(st.time[set]||0)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-  const block=(h,l)=>l.length?`<h2>${h}</h2><ul class="rows">${l.map(k=>`<li><button class="row" data-i="${list.indexOf(k)}"><span class="mono">${two(list.indexOf(k)+1)}</span><strong>${esc(ALL[k].t)}</strong>${set==='wrong'?`<span class="mono">Ders ${ALL[k].d}</span>`:''}</button></li>`).join('')}</ul>`:'';
+  const block=(h,l)=>l.length?`<h2>${h}</h2><ul class="rows">${l.map(k=>`<li><button class="row" data-i="${list.indexOf(k)}"><span class="mono">${two(list.indexOf(k)+1)}</span><strong>${esc(ALL[k].t)}</strong>${typeof set==='string'?`<span class="mono">Ders ${ALL[k].d}</span>`:''}</button></li>`).join('')}</ul>`:'';
   $('review').innerHTML=block('Yanlış yaptığın konular',bad)+block('Boş bıraktıkların',empty);
   const nextD=set!=='wrong'&&set<11?set+1:0;
   $('sumNav').innerHTML=(bad.length?'<button class="btn main" data-do="retry">Bu yanlışları tekrar çöz</button>':'')
@@ -328,8 +336,8 @@ $('resetAll').onclick=e=>{if(confirmed(e.currentTarget)){st.ans={}; st.pos={}; s
 $('crumb').onclick=()=>{show('home');scrollTo(0,0)};
 $('home').onclick=e=>{
   const t=e.target.closest('[data-id]'), b=e.target.closest('[data-set]');
-  if(t){again.clear(); set=ALL[t.dataset.id].d; go(+t.dataset.i)}
-  else if(b)open(b.dataset.set==='wrong'?'wrong':+b.dataset.set);
+  if(t){again.clear(); set=setOf(t.closest('[data-list]').dataset.list); go(+t.dataset.i)}
+  else if(b)open(setOf(b.dataset.set));
 };
 $('grid').onclick=$('review').onclick=$('sumSig').onclick=e=>{const b=e.target.closest('[data-i]'); if(b)go(+b.dataset.i)};
 $('opts').onclick=e=>{const b=e.target.closest('[data-k]'); if(b)answer(+b.dataset.k)};

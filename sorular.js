@@ -1,5 +1,1538 @@
 window.DERSLER = [
  {
+  "d": 1,
+  "name": "Veri iletişimine giriş",
+  "qs": [
+   {
+    "t": "Protokol",
+    "q": "Görüntülü görüşmede iki ucun veri biçimi ve gönderim kuralları üzerinde uzlaşmasını hangi bileşen sağlar?",
+    "o": [
+     "Protokol",
+     "Mesaj",
+     "Gönderici",
+     "Alıcı",
+     "İletim ortamı"
+    ],
+    "a": 0,
+    "k": "Veri iletişiminin beş bileşeni vardır:\n\n**Mesaj:** taşınan bilgi.\n**Gönderici** ve **alıcı:** iki uç.\n**İletim ortamı:** kablo ya da hava.\n**Protokol:** iki ucun uyduğu ortak kurallar: veri hangi biçimde, ne zaman, hangi sırayla gidecek.\n\nKablo bağlı olsa bile aynı kuralları kullanmayan iki cihaz anlaşamaz.",
+    "r": "“Kural” veya “uzlaşma” geçiyorsa protokol.",
+    "s": "Soru biçim ve gönderim kuralları üzerinde uzlaşmayı soruyor, bu protokoldür. İletim ortamı yalnızca sinyali taşır.",
+    "p": 34
+   },
+   {
+    "t": "İletişim modları",
+    "q": "İki uç cihazın aynı anda veri gönderip alabildiği iletişim modu hangisidir?",
+    "o": [
+     "Simplex",
+     "Half-duplex",
+     "Full-duplex",
+     "Multipoint",
+     "Point-to-point"
+    ],
+    "a": 2,
+    "k": "Yön sayısına ve zamanlamaya bak:\n\n**Simplex:** hep tek yön. Klavye → bilgisayar.\n**Half-duplex:** iki yön var ama sırayla. Telsiz.\n**Full-duplex:** iki yön aynı anda. Telefon.\n\nMultipoint ve point-to-point ise yön değil, hattı kaç cihazın paylaştığını anlatır.",
+    "r": "Tek yön simplex, sırayla half, aynı anda full.",
+    "s": "“Aynı anda gönderip alabilme” full-duplex demektir. D ve E bağlantı türüdür, iletişim modu değildir.",
+    "p": 36
+   },
+   {
+    "t": "Ağ ölçütleri",
+    "q": "Bir kampüs ağının kesinti sıklığı ve kesintiden sonra toparlanma süresi birlikte ölçülüyor. Hangi ağ ölçütü incelenmektedir?",
+    "o": [
+     "Throughput",
+     "Güvenlik",
+     "Jitter",
+     "Nominal bağlantı hızı",
+     "Güvenilirlik"
+    ],
+    "a": 4,
+    "k": "Bir ağ üç ana ölçütle değerlendirilir:\n\n**Performans:** ne kadar hızlı? Throughput, gecikme, jitter.\n**Güvenilirlik:** ne sıklıkla bozuluyor, ne kadar sürede toparlanıyor?\n**Güvenlik:** veri yetkisiz erişime karşı korunuyor mu?",
+    "r": "Arıza sıklığı + toparlanma süresi = güvenilirlik.",
+    "s": "Kesinti sıklığı ve toparlanma süresi güvenilirliğin tanımıdır. Throughput ve jitter performans ölçüleridir.",
+    "p": 38
+   },
+   {
+    "t": "Gecikme ve jitter",
+    "q": "Paket gecikmeleri A akışında 50, 50, 50, 50 ms; B akışında 20, 80, 20, 80 ms’dir. Bu iki akış için hangi ifade doğrudur?",
+    "o": [
+     "Ortalamalar aynı olduğundan gecikme değişimleri eşittir.",
+     "Ortalamalar eşittir; B’nin gecikme değişimi daha yüksektir.",
+     "A’nın gecikme değişimi B’ninkinden daha yüksektir.",
+     "İki akışta da gecikme değişimi bulunmaz.",
+     "B’nin ortalama gecikmesi A’nın iki katıdır."
+    ],
+    "a": 1,
+    "k": "**Ortalama gecikme**, paketlerin ortalama varış süresidir. **Jitter** ise gecikmenin paketten pakete ne kadar **değiştiğidir**.\n\nİki akışın ortalaması aynı, jitter'ı çok farklı olabilir. Önce ortalamaları hesapla, sonra değerlerin ne kadar oynadığına bak.",
+    "x": "Farklı sayılarla örnek\nC: 40, 40, 40, 40 → ortalama 40, oynama yok\nD: 10, 70, 10, 70 → ortalama 40, oynama 60",
+    "r": "Ortalama aynı olabilir; jitter oynamaya bakar.",
+    "s": "A: ortalama 50, hiç oynamıyor. B: (20 + 80 + 20 + 80) ÷ 4 = 50, ama 60 ms oynuyor. Ortalamalar eşit, B'nin değişimi yüksek.",
+    "p": 40
+   },
+   {
+    "t": "Aktarım süresi",
+    "q": "100 MB dosya etkin olarak 80 Mbit/s hızla aktarılıyor. Bağlantı kapasitesi 100 Mbit/s. Ondalık MB kullanıp ek gecikmeleri ihmal edersek süre kaç saniyedir?",
+    "o": [
+     "1,25 saniye",
+     "8 saniye",
+     "12,5 saniye",
+     "10 saniye",
+     "80 saniye"
+    ],
+    "a": 3,
+    "k": "İki tuzak var:\n\n**Birim:** MB bayttır, Mbit/s bittir. MB'yi 8 ile çarp.\n**Hız:** Kapasite değil, gerçekleşen (**etkin**) hız kullanılır.\n\n**süre = dosya (Mbit) ÷ etkin hız (Mbit/s)**",
+    "x": "Farklı sayılarla örnek\n30 MB, etkin 60 Mbit/s, kapasite 100 Mbit/s\n30 × 8 = 240 Mbit\n240 ÷ 60 = 4 s",
+    "r": "×8 yap, etkin hıza böl. Kapasite dikkat dağıtmak için verilmiş.",
+    "s": "100 × 8 = 800 Mbit. 800 ÷ 80 = 10 s. Kapasiteyi kullanan 8 s bulur (B), 8 ile çarpmayı unutan 1,25 s bulur (A).",
+    "p": 42
+   },
+   {
+    "t": "Bağlantı türü",
+    "q": "Bir bağlantının kapasitesi yalnız iki cihazın haberleşmesi için ayrılmıştır. Bu bilgiye dayanarak hangi çıkarım kesin olarak yapılabilir?",
+    "o": [
+     "İletişim kesinlikle simplex’tir.",
+     "İletişim kesinlikle half-duplex’tir.",
+     "İletişim kesinlikle full-duplex’tir.",
+     "Bağlantı multipoint yapıdadır.",
+     "Bağlantı point-to-point yapıdadır."
+    ],
+    "a": 4,
+    "k": "Hattı kaç cihaz kullanıyor?\n\n**Point-to-point:** hat yalnız iki cihaza ayrılmış.\n**Multipoint:** ikiden çok cihaz aynı hattı paylaşıyor.\n\nBu bilgi **yön** hakkında hiçbir şey söylemez. İki cihazlık hat simplex de olabilir, half ya da full-duplex de.",
+    "r": "Cihaz sayısı bağlantı türünü verir, yönü vermez.",
+    "s": "“Yalnız iki cihaz” point-to-point tanımıdır. A, B ve C yön hakkında kesin konuşuyor, ama soruda yön bilgisi yok.",
+    "p": 44
+   },
+   {
+    "t": "Tam mesh hesabı",
+    "q": "6 cihazlı tam mesh’te her cihaz çifti arasında bir çift yönlü bağlantı vardır. Toplam bağlantı ve cihaz başına port sayısı nedir?",
+    "o": [
+     "30 bağlantı; cihaz başına 5 port",
+     "15 bağlantı; cihaz başına 5 port",
+     "15 bağlantı; cihaz başına 6 port",
+     "6 bağlantı; cihaz başına 2 port",
+     "30 bağlantı; cihaz başına 10 port"
+    ],
+    "a": 1,
+    "k": "Tam mesh'te herkes herkese doğrudan bağlıdır. n cihaz için:\n\n**Cihaz başına port = n − 1** (kendisi hariç herkes)\n**Toplam bağlantı = n(n − 1) ÷ 2**\n\n2'ye bölmenin nedeni, her kablonun iki ucundan da sayılmış olmasıdır.",
+    "x": "Farklı sayılarla örnek (4 cihaz)\nPort: 4 − 1 = 3\nBağlantı: 4 × 3 ÷ 2 = 6",
+    "r": "Port n − 1. Bağlantı n(n − 1)/2.",
+    "s": "Port: 6 − 1 = 5. Bağlantı: 6 × 5 ÷ 2 = 15. İkiye bölmeyi unutan 30 bulur (A).",
+    "p": 46
+   },
+   {
+    "t": "Yıldız topolojisinde arıza",
+    "q": "Tek merkezli, yedeksiz bir yıldız ağında hangi tek arıza tüm uçlar arasındaki iletişimi kesebilir?",
+    "o": [
+     "Bir uç cihazın kablosunun kopması",
+     "Bir uç cihazın ağ kartının bozulması",
+     "Bir uç cihazın kapanması",
+     "Merkezi bağlantı cihazının arızalanması",
+     "Bir uç cihazdaki uygulamanın kapanması"
+    ],
+    "a": 3,
+    "k": "Yıldızda her cihaz tek kabloyla **merkeze** bağlıdır. Uçlar birbiriyle yalnız merkez üzerinden konuşur.\n\nBir ucun kablosu koparsa yalnız o uç düşer. Merkez bozulursa kimse kimseyle konuşamaz. Buna tek arıza noktası denir.",
+    "r": "Yıldızda uç bozulursa biri, merkez bozulursa herkes gider.",
+    "s": "Bütün trafik merkezden geçtiği için tek kritik parça odur. A, B, C ve E yalnızca bir ucu etkiler.",
+    "p": 48
+   },
+   {
+    "t": "Topolojiyi tanımak",
+    "q": "Temel topoloji modellerinde hangi yapı, tüm cihazların aynı omurga bağlantısını paylaşmasıyla tanımlanır?",
+    "o": [
+     "Ortak yol (bus)",
+     "Tam mesh",
+     "Yıldız (star)",
+     "Halka (ring)",
+     "Hibrit topoloji"
+    ],
+    "a": 0,
+    "k": "Dört temel topolojiyi tek cümleyle ayır:\n\n**Mesh:** herkes herkese bağlı.\n**Yıldız:** herkes bir merkeze bağlı.\n**Halka:** herkes iki komşusuna bağlı, zincir kapanıyor.\n**Ortak yol (bus):** herkes aynı ana kabloya bağlı.\n\nHibrit bunların karışımıdır.",
+    "r": "Omurga kablosunu paylaşmak = bus.",
+    "s": "“Aynı omurga bağlantısını paylaşma” ortak yolun tanımıdır. Yıldızda paylaşılan şey kablo değil, merkez cihazdır.",
+    "p": 50
+   },
+   {
+    "t": "LAN mı WAN mı?",
+    "q": "Bir ağ 10 Gbit/s hızında çalışıyor. LAN mı WAN mı olduğuna karar vermek için hangi ek bilgi önceliklidir?",
+    "o": [
+     "Bağlantıda bakır veya fiber kullanılması",
+     "İletişimin full-duplex olması",
+     "Bağladığı yerlerin coğrafi kapsamı",
+     "Paketlerde metin veya ses taşınması",
+     "Birden çok kullanıcının aynı anda bulunması"
+    ],
+    "a": 2,
+    "k": "Bu adlar **coğrafi kapsamı** anlatır:\n\n**LAN:** oda, bina, kampüs.\n**MAN:** şehir.\n**WAN:** şehirler, ülkeler arası.\n\nHız, kablo türü ya da kullanıcı sayısı sınıfı belirlemez. Hızlı bir WAN da yavaş bir LAN da olabilir.",
+    "r": "LAN / WAN = ne kadar geniş bir yer? Hıza bakma.",
+    "s": "10 Gbit/s ikisinde de olabilir. Ayıran bilgi coğrafi kapsamdır.",
+    "p": 52
+   },
+   {
+    "t": "Internet nedir?",
+    "q": "Internet için aşağıdaki tanımlardan hangisi doğrudur?",
+    "o": [
+     "Tek merkezden çalışan bir yerel ağdır.",
+     "Yalnız Web sunucularını birbirine bağlayan bir ağdır.",
+     "Yüksek hızlı her kampüs ağının genel adıdır.",
+     "Birbirine bağlı ağların oluşturduğu küresel yapıdır.",
+     "Tek bir ISP’nin bütün müşterilerinden oluşan ağdır."
+    ],
+    "a": 3,
+    "k": "Küçük harfle **internet**, birbirine bağlı ağlar demektir. Büyük harfle **Internet**, bunun dünya çapındaki olanıdır: üniversite, şirket, servis sağlayıcı ağlarının birleşimi.\n\nTek merkezi ve tek sahibi yoktur. **Web** de Internet'in kendisi değil, üzerinde çalışan hizmetlerden biridir.",
+    "r": "Internet = ağların ağı. Web = üzerindeki bir hizmet.",
+    "s": "D, ağlardan oluşan küresel yapıyı söyler. A ve E tek ağa ya da tek sahibe indirger, B Web ile karıştırır.",
+    "p": 54
+   },
+   {
+    "t": "Çıkışta kuyruk",
+    "q": "Yeterli tamponu olan bir paket anahtarlayıcıda, aynı çıkışa eşzamanlı gelen paketlerin talebi çıkış kapasitesini aşarsa ne beklenir?",
+    "o": [
+     "Bazı paketler çıkışta gönderilmeyi bekler.",
+     "Her akışa iletişim boyunca özel bir devre ayrılır.",
+     "Çıkış kapasitesi akış sayısı kadar otomatik artar.",
+     "Paketler birleştirilerek aynı anda gönderilir.",
+     "Giriş trafiği arttığı için her paketin gecikmesi azalır."
+    ],
+    "a": 0,
+    "k": "Paket anahtarlamada çıkış hattı herkesindir. Aynı anda gelen paketler hattın gönderebileceğinden fazlaysa fazlası **tamponda sıraya girer**.\n\nHattın kapasitesi artmaz, kimseye özel yol ayrılmaz. Sonuç ek gecikmedir. Tampon dolarsa paket kaybı da olur, ama soruda tampon yeterli.",
+    "r": "Talep > kapasite → kuyruk → gecikme.",
+    "s": "Tampon yeterli olduğu için paketler kaybolmaz, bekler. B devre anahtarlamayı anlatır; E'nin tersi doğrudur, gecikme artar.",
+    "p": 56
+   },
+   {
+    "t": "Mesaj alanlarını okumak",
+    "q": "Her alan 1 bayt ve sıra Hedef–Tür–Uzunluk–Veri’dir. Onaltılık 02 01 01 41 mesajında Tür 01=metin, ASCII 41=“A” ise doğru yorum hangisidir?",
+    "o": [
+     "Hedef 01; veri uzunluğu 1 bayt; içerik “A”.",
+     "Hedef 02; veri uzunluğu 4 bayt; içerik “A”.",
+     "Hedef 02; veri uzunluğu 1 bayt; içerik “A”.",
+     "Hedef 02; veri uzunluğu 2 bayt; içerik “A”.",
+     "Hedef 41; veri uzunluğu 1 bayt; içerik 02."
+    ],
+    "a": 2,
+    "k": "Protokol, hangi baytın ne anlama geldiğini **sırayla** belirler. Baytları alanlarla eşle:\n\n1. bayt Hedef, 2. bayt Tür, 3. bayt Uzunluk, sonrası Veri.\n\nUzunluk alanı yalnızca **verinin** boyunu söyler, mesajın tamamını değil.",
+    "x": "Farklı örnek: 05 01 02 48 49\nHedef 05, Tür 01 (metin)\nUzunluk 02 → 2 bayt veri\nVeri 48 49 → “HI”",
+    "r": "Alan sırasına göre eşle. Uzunluk = yalnız veri.",
+    "s": "02 hedef, 01 tür, 01 uzunluk (1 bayt), 41 veri (“A”). 4 bayt diyen (B) mesajın tamamını saymıştır.",
+    "p": 58
+   },
+   {
+    "t": "RFC belgeleri",
+    "q": "RFC belgeleri hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+    "o": [
+     "Yayımlanan her RFC bir Internet standardıdır.",
+     "RFC ve Internet-Draft aynı belge statüsüdür.",
+     "RFC’ler yalnızca donanım özelliklerini tanımlar.",
+     "RFC belgelerini yalnızca ISO yayımlar.",
+     "Numaralı teknik belgelerdir; hepsi standart değildir."
+    ],
+    "a": 4,
+    "k": "**RFC**, Internet ile ilgili numaralı teknik belgeler dizisidir. İçinde standartlar vardır, ama bilgilendirici ve deneysel belgeler de vardır.\n\n**Internet-Draft** ise henüz taslaktır, RFC değildir. Yani RFC olmak, tek başına standart olmak demek değildir.",
+    "r": "Her Internet standardı RFC'dir, her RFC standart değildir.",
+    "s": "E iki kısmı da doğru söyler. “Her”, “yalnızca” diyen A, C ve D fazla kesin; B taslakla yayımlanmış belgeyi karıştırır.",
+    "p": 60
+   },
+   {
+    "t": "Doğru şeyi ölçmek",
+    "q": "Kampüste büyük dosyalar hızlı inerken görüntülü görüşme takılıyor. Bir mühendis ilk olarak hangi incelemeyi yapmalıdır?",
+    "o": [
+     "Yalnız dosya indirme hızını tekrar ölçmek",
+     "Görüşme akışının gecikmesini ve jitter’ını ölçmek",
+     "Ölçüm yapmadan nominal bağlantı hızını artırmak",
+     "Yalnız ağın LAN veya WAN olmasına göre karar vermek",
+     "Yalnız ağ kartlarının etiket hızlarını karşılaştırmak"
+    ],
+    "a": 1,
+    "k": "Farklı uygulamalar farklı şeye duyarlıdır:\n\n**Dosya indirme:** throughput önemlidir. Paketlerin düzensiz gelmesi fark edilmez.\n**Görüntülü görüşme:** gecikme ve jitter önemlidir. Geç gelen ses işe yaramaz.\n\nBir sorunu çözmeden önce ona ait ölçümü yapmak gerekir.",
+    "r": "Takılan görüşme → gecikme ve jitter ölç.",
+    "s": "Dosya hızlı indiğine göre throughput yeterli. Sorun görüşmede, ölçülecek şey onun gecikmesi ve jitter'ı. C ölçmeden para harcar.",
+    "p": 62
+   }
+  ]
+ },
+ {
+  "d": 2,
+  "name": "Ağ modelleri ve protokoller",
+  "qs": [
+   {
+    "t": "Başlık maliyeti",
+    "q": "Bir HTTP isteği 62 bayttır. TCP, IPv4 ve Ethernet başlıkları sırasıyla 20, 20 ve 14 bayttır. Seçenek, VLAN ve dolgu yok; FCS dosyada tutulmuyor. HTTP mesajının bu Ethernet kaydının toplam boyuna oranı hangisidir?",
+    "o": [
+     "62/82",
+     "62/116",
+     "62/102",
+     "62/120",
+     "54/116"
+    ],
+    "a": 1,
+    "k": "Her katman mesajın önüne kendi başlığını ekler. Kayıttaki toplam boy, mesaj ile bütün başlıkların toplamıdır:\n\n**oran = mesaj ÷ (mesaj + TCP + IP + Ethernet)**\n\nFCS dosyada tutulmuyorsa eklenmez. Soruda neyin sayılıp sayılmadığını tek tek işaretle.",
+    "x": "Farklı sayılarla örnek: 100 bayt mesaj\n100 + 20 + 20 + 14 = 154 bayt\nOran: 100/154",
+    "r": "Paydaya mesajın kendisini de koy, FCS'yi soru söylüyorsa koy.",
+    "s": "62 + 20 + 20 + 14 = 116. Oran 62/116. 102 Ethernet başlığını unutur (C), 120 ise sorunun hariç tuttuğu 4 baytlık FCS'yi ekler (D).",
+    "p": 61
+   },
+   {
+    "t": "Katman kavramı",
+    "q": "Bir ağ mimarisinde katman kavramını en doğru açıklayan ifade hangisidir?",
+    "o": [
+     "Aynı fiziksel kabloya bağlı bütün cihazların oluşturduğu gruptur.",
+     "Tek bir üreticinin geliştirdiği ağ ürünlerinin ortak adıdır.",
+     "Bir paketin içindeki yalnızca sayısal adres alanıdır.",
+     "Belirli iletişim görevlerini üstlenen ve komşu katmanlarla tanımlı arayüzler üzerinden etkileşen mantıksal bölümdür.",
+     "Veriyi kullanan bütün programların tek bir protokol altında birleşmesidir."
+    ],
+    "a": 3,
+    "k": "**Katman**, iletişim işinin bir bölümünü üstlenen **mantıksal** bir görev grubudur. Fiziksel bir cihaz ya da ürün değildir.\n\nHer katman üstündekine hizmet verir, altındakinden hizmet alır. Aralarındaki sınıra **arayüz** denir. Böylece bir katman değişince diğerleri aynı kalabilir: aynı tarayıcı kabloda da Wi-Fi'da da çalışır.",
+    "r": "Katman = görev + komşularla arayüz.",
+    "s": "D hem görevi hem arayüzü içerir. Diğerleri katmanı cihaz grubu, ürün adı ya da tek bir alan sanır.",
+    "p": 63
+   },
+   {
+    "t": "Hizmet, protokol, arayüz",
+    "q": "TCP örneğinde (1) uygulamaya sıralı bayt akışı sunulması, (2) iki uç arasında segment ve onay kurallarının uygulanması, (3) uygulamanın soket çağrılarıyla bu işleve erişmesi sırasıyla hangi kavramlardır?",
+    "o": [
+     "Hizmet — protokol — arayüz",
+     "Protokol — hizmet — arayüz",
+     "Arayüz — protokol — hizmet",
+     "Hizmet — arayüz — protokol",
+     "Protokol — arayüz — hizmet"
+    ],
+    "a": 0,
+    "k": "Üç kavramı soruyla ayır:\n\n**Hizmet:** Üst katman **ne** elde ediyor?\n**Protokol:** Karşı uçtaki eş katmanla **hangi kurallarla** konuşuluyor?\n**Arayüz:** Aynı makinede o hizmete **nasıl** erişiliyor?\n\nHizmet ve arayüz aynı makinede dikeydir, protokol iki makine arasında yataydır.",
+    "r": "Ne = hizmet, karşıyla kurallar = protokol, nasıl çağrılır = arayüz.",
+    "s": "(1) sunulan sonuç: hizmet. (2) iki uç arasındaki kural: protokol. (3) soket çağrısı: arayüz. Sıra A şıkkındaki gibi.",
+    "p": 65
+   },
+   {
+    "t": "Yanıtın adresleri",
+    "q": "NAT ve tünel olmayan bir TCP bağlantısında istek 192.0.2.10:49152 adresinden 198.51.100.20:80 adresine gidiyor. Aynı bağlantının yanıt paketindeki kaynak ve hedef hangisidir?",
+    "o": [
+     "192.0.2.10:80 → 198.51.100.20:49152",
+     "198.51.100.20:49152 → 192.0.2.10:80",
+     "192.0.2.1:80 → 192.0.2.10:49152",
+     "198.51.100.20:80 → 192.0.2.1:49152",
+     "198.51.100.20:80 → 192.0.2.10:49152"
+    ],
+    "a": 4,
+    "k": "Yanıt, isteğin aynadaki hâlidir: **kaynak ile hedef yer değiştirir**. IP de port da birlikte taşınır, eşleşme bozulmaz.\n\nSunucunun portu sunucuda, istemcinin portu istemcide kalır.",
+    "x": "Farklı örnek\nİstek: 10.0.0.5:50000 → 203.0.113.9:443\nYanıt: 203.0.113.9:443 → 10.0.0.5:50000",
+    "r": "İkiliyi (IP:port) bütün hâlde ters çevir.",
+    "s": "Kaynak 198.51.100.20:80, hedef 192.0.2.10:49152 olur. A ve B portları yanlış IP'ye takar, C ve D ağ geçidini (192.0.2.1) işin içine katar.",
+    "p": 67
+   },
+   {
+    "t": "Bağlantıları ayırt etmek",
+    "q": "Aynı istemci, aynı sunucunun TCP/80 portuna eşzamanlı iki bağlantı açıyor. Kaynak portları 49152 ve 49153; iki uçtaki IP adresleri aynı. Sunucu bu bağlantıları nasıl ayırabilir?",
+    "o": [
+     "Yalnız ortak hedef port 80 ile",
+     "Yalnız istemcinin ortak IP adresiyle",
+     "Kaynak ve hedef IP/port çiftlerinin oluşturduğu dört alanla",
+     "Her ikisini tek bağlantı kabul ederek",
+     "DNS A yanıtındaki port alanıyla"
+    ],
+    "a": 2,
+    "k": "Bir TCP bağlantısının kimliği tek bir port değildir, **dört değerin birleşimidir**:\n\nkaynak IP, kaynak port, hedef IP, hedef port\n\nDördünden biri bile farklıysa ayrı bağlantıdır. Aynı bilgisayardan aynı siteye açılan iki sekme bu sayede karışmaz.",
+    "r": "TCP bağlantısı = 4'lü kimlik.",
+    "s": "IP'ler ve hedef port aynı, ama kaynak portlar farklı (49152 ve 49153). Dört alana birlikte bakınca ikisi ayrılır. A ve B yalnız ortak olan alana bakar.",
+    "p": 69
+   },
+   {
+    "t": "Tür kodlarını okumak",
+    "q": "Bir Ethernet II çerçevesinde EtherType=0x0800 görülüyor. İçindeki IP başlığında Protocol=17 yazıyor. Bu iki alan birlikte hangi protokol zincirini gösterir?",
+    "o": [
+     "Ethernet → IPv6 → UDP",
+     "Ethernet → IPv4 → TCP",
+     "Ethernet → ARP → UDP",
+     "Ethernet → IPv4 → ICMP",
+     "Ethernet → IPv4 → UDP"
+    ],
+    "a": 4,
+    "k": "Her başlıkta “içimde ne var?” diyen bir alan bulunur.\n\n**EtherType** Ethernet'in içindekini söyler.\n**Protocol** IPv4'ün içindekini söyler.\n\nZinciri dıştan içe kur: önce EtherType, sonra Protocol. Çizimdeki değerleri ezberlemen gerekir.",
+    "x": "Farklı örnek\nEtherType 0x0800, Protocol 6\nEthernet → IPv4 → TCP",
+    "r": "0x0800 IPv4. Protocol: 1 ICMP, 6 TCP, 17 UDP.",
+    "s": "0x0800 → IPv4, 17 → UDP. Zincir Ethernet → IPv4 → UDP. B 6 numaraya, D 1 numaraya aittir.",
+    "p": 71
+   },
+   {
+    "t": "Uzak hedefte ARP",
+    "q": "192.0.2.10/24 istemcisi DNS’den example.test için 198.51.100.20 yanıtını aldı. Varsayılan ağ geçidi 192.0.2.1; başka rota yok. Web isteğini göndermeden önce gerekli hedef MAC adresi henüz bilinmiyorsa hangi ARP sorusu sorulur?",
+    "o": [
+     "198.51.100.20 hangi yerel MAC adresinde?",
+     "example.test hangi MAC adresinde?",
+     "192.0.2.1 hangi MAC adresinde?",
+     "TCP port 80 hangi MAC adresinde?",
+     "DNS yanıtının IP adresi için ARP gerekmez."
+    ],
+    "a": 2,
+    "k": "ARP, **aynı yerel ağdaki** bir IP'nin MAC adresini sorar. Uzaktaki bir sunucunun MAC'i sorulamaz.\n\nİki adım at:\n1. Hedef benim ağımda mı? /24 ise ilk üç sayı aynı mı?\n2. Aynıysa hedefin, farklıysa **ağ geçidinin** MAC'ini sor.",
+    "x": "Farklı örnek\nBen 10.1.1.5/24, geçit 10.1.1.1\nHedef 8.8.8.8 → farklı ağ\nSoru: 10.1.1.1 hangi MAC adresinde?",
+    "r": "Uzak hedef → ağ geçidinin MAC'i.",
+    "s": "198.51.100.20, 192.0.2 ağında değil. Paket önce geçide gider, bu yüzden 192.0.2.1'in MAC'i sorulur. IP hedefi yine uzak sunucu kalır.",
+    "p": 73
+   },
+   {
+    "t": "Yerel hedefte teslim",
+    "q": "İstemci 192.0.2.10/24, hedef 192.0.2.200 adresindedir. Doğrudan bağlı /24 ağ ve varsayılan rota dışında rota yoktur. Hedef MAC bilinmiyor. İstemci ilk Ethernet teslimini nasıl hazırlar?",
+    "o": [
+     "Ağ geçidinin MAC adresini öğrenerek gönderir.",
+     "Hedefin MAC adresini ARP ile öğrenip doğrudan gönderir.",
+     "Hedef uzak olduğu için DNS’den ağ geçidi ister.",
+     "İki adresin son baytı farklı olduğundan gönderemez.",
+     "Paketin hedef IP adresini ağ geçidininkiyle değiştirir."
+    ],
+    "a": 1,
+    "k": "/24, adresin **ilk üç sayısının** ağı gösterdiğini söyler. Son sayı o ağın içindeki cihazdır.\n\nİlk üç sayı aynıysa hedef yereldir. O zaman ağ geçidi devreye girmez: hedefin kendi MAC'i ARP ile öğrenilir ve çerçeve **doğrudan** ona gider.",
+    "x": "Farklı örnek (ben 10.1.1.5/24)\n10.1.1.77 → aynı ağ, doğrudan\n10.1.2.5  → farklı ağ, geçide",
+    "r": "/24: ilk üç sayı aynıysa doğrudan gönder.",
+    "s": "192.0.2.10 ve 192.0.2.200 aynı 192.0.2 ağında. Hedefin MAC'i sorulur, doğrudan gönderilir. A uzak hedefler içindir.",
+    "p": 75
+   },
+   {
+    "t": "TCP bayt akışı",
+    "q": "TCP kullanan uygulamada her üç bayt bir mesajdır. Gönderici send(\"ABC\") ve send(\"DEF\") çağırıyor. Alıcı önce \"AB\", sonra \"CDEF\" okuyor. Doğru alıcı davranışı hangisidir?",
+    "o": [
+     "İlk okumayı eksik TCP segmenti diye atmak",
+     "İki okumayı iki uygulama mesajı kabul etmek",
+     "Göndericiden yalnız eksik \"C\" baytını tekrar istemek",
+     "Baytları biriktirip \"ABC\" ve \"DEF\" mesajlarını ayrıştırmak",
+     "TCP mesaj sınırı bayrağını beklemek"
+    ],
+    "a": 3,
+    "k": "TCP **mesaj** değil, sıralı **bayt akışı** taşır. Bir send çağrısı bir recv çağrısına denk gelmek zorunda değildir: veriler bölünebilir ya da birleşebilir.\n\nMesajı ayırmak uygulamanın işidir. Uygulama baytları **biriktirir** ve kendi kuralıyla (sabit boy, uzunluk alanı) keser.",
+    "x": "Farklı örnek: mesaj boyu 2 bayt\nGiden: “KL”, “MN”\nOkunan: “K”, sonra “LMN”\nBiriktir: KLMN → KL | MN",
+    "r": "TCP sırayı korur, mesaj sınırını korumaz.",
+    "s": "AB + CDEF = ABCDEF, üçer üçer ABC ve DEF. Eksik okuma hata değildir, C baytı kaybolmadı, yalnızca sonraki okumada geldi.",
+    "p": 77
+   },
+   {
+    "t": "OSI ile TCP/IP",
+    "q": "Bu derste kullanılan beş katmanlı TCP/IP modelinde, OSI modelinin uygulama, sunum ve oturum işlevleri hangi kapsamda değerlendirilir?",
+    "o": [
+     "TCP/IP uygulama katmanı kapsamında",
+     "TCP/IP taşıma katmanı kapsamında",
+     "TCP/IP ağ katmanı kapsamında",
+     "TCP/IP veri bağı katmanı kapsamında",
+     "TCP/IP fiziksel katmanı kapsamında"
+    ],
+    "a": 0,
+    "k": "OSI yedi, derste kullanılan TCP/IP modeli beş katmandır. Alttaki dört katman aynı adla eşleşir: fiziksel, veri bağı, ağ, taşıma.\n\nOSI'nin üstteki üç katmanı (oturum, sunum, uygulama) TCP/IP'de **tek uygulama katmanında** toplanır. İşler yok olmaz, uygulama tarafından yapılır.",
+    "r": "OSI'nin üst üçü = TCP/IP uygulama.",
+    "s": "Uygulama, sunum ve oturum üçü de uygulama katmanına girer. Taşıma ikisinde de ayrı bir katmandır (B).",
+    "p": 79
+   },
+   {
+    "t": "Üçlü el sıkışma neyi kanıtlar?",
+    "q": "Bir kayıtta SYN, SYN+ACK ve ACK sırasıyla görülüyor. Sonrasında henüz HTTP isteği veya yanıtı yok. Bu üç paketin desteklediği en güçlü sonuç hangisidir?",
+    "o": [
+     "DNS çözümlemesi bu üç paketle başarıyla tamamlanmıştır.",
+     "Web uygulaması istenen işlemi başarıyla bitirmiştir.",
+     "TCP kuruluş alışverişi görülmüştür; HTTP başarısı henüz gösterilmemiştir.",
+     "Sunucu kesinlikle 200 OK yanıtı üretecektir.",
+     "İstemci bütün uygulama verisini karşı tarafa teslim etmiştir."
+    ],
+    "a": 2,
+    "k": "TCP bağlantısı üç paketle kurulur: **SYN**, **SYN+ACK**, **ACK**.\n\nBu yalnızca iki TCP ucunun bağlantı kurduğunu gösterir. Web isteği **sonra** gelir. Kapı açıldı, ama içeride henüz bir şey istenmedi.",
+    "r": "El sıkışma = bağlantı var. HTTP hakkında henüz bilgi yok.",
+    "s": "C gördüğünü söyler, görmediğini söylemez. B, D ve E henüz gerçekleşmemiş HTTP alışverişi hakkında konuşur. DNS de bu üç paketten anlaşılmaz.",
+    "p": 81
+   },
+   {
+    "t": "UDP ve son tarih",
+    "q": "Bir canlı ses örneği üretildikten 50 ms sonra yararsız hale geliyor. Uygulama UDP kullanıyor; bir datagram 90 ms sonra ulaşıyor. UDP hizmeti açısından doğru tasarım çıkarımı hangisidir?",
+    "o": [
+     "Geciken datagramı kullanma veya bırakma kararını uygulama verir.",
+     "UDP, geç gelen datagramı alıcıya teslim etmeden mutlaka atar.",
+     "UDP, her datagramı 50 ms içinde teslim etmeyi garanti eder.",
+     "UDP, geciken datagramı otomatik yeniden ileterek son tarihi karşılar.",
+     "UDP kullanmak alıcıdaki tüm tamponlama gereksinimini kaldırır."
+    ],
+    "a": 0,
+    "k": "**UDP** yalnızca datagramı taşır. Şunları **yapmaz**: zamanında teslim garantisi, yeniden gönderme, geç kalanı atma.\n\nUDP, verinin ne işe yaradığını bilmez. Geç gelen sesi çalmak mı atmak mı gerektiğine **uygulama** karar verir.",
+    "x": "Farklı örnek: son tarih 100 ms\n60 ms'de gelen → uygulama kullanır\n130 ms'de gelen → UDP yine teslim eder,\nuygulama isterse atar",
+    "r": "UDP taşır, karar uygulamanındır.",
+    "s": "90 ms > 50 ms, veri geç kaldı. UDP bunu bilmez ve teslim eder; kullanıp bırakmaya uygulama karar verir. “Mutlaka” ve “garanti” UDP'ye uymaz.",
+    "p": 83
+   },
+   {
+    "t": "HTTPS'te ne görünür?",
+    "q": "Bir HTTPS/TCP kaydı inceleniyor; TLS oturum sırları yok. IP adresleri, portlar ve TCP bayrakları okunabiliyor. Bu kayıtla doğrudan doğrulanamayacak bilgi hangisidir?",
+    "o": [
+     "TCP kaynak portu",
+     "IPv4 hedef adresi",
+     "SYN bayrağının bulunması",
+     "Kaydedilmiş paketin boyutu",
+     "Şifreli HTTP isteğinin URL yolu"
+    ],
+    "a": 4,
+    "k": "HTTPS'te **TLS**, HTTP mesajının içini şifreler. Ama paketin yolunu bulması gereken bilgiler dışarıda kalır.\n\n**Okunur:** IP adresleri, portlar, TCP bayrakları, paket boyu.\n**Okunmaz:** HTTP'nin içi: URL yolu, başlıklar, form verileri.",
+    "r": "Zarfın üstü okunur, içi okunmaz.",
+    "s": "URL yolu HTTP isteğinin içindedir, TLS onu şifreler. Diğer dördü IP ve TCP başlıklarından ya da paketin kendisinden görülür.",
+    "p": 85
+   },
+   {
+    "t": "MAC, IP ve port",
+    "q": "Ethernet, IPv4 ve TCP kullanılan bir iletişimde MAC adresi, IP adresi ve port numarası için doğru işlev eşleştirmesi hangisidir?",
+    "o": [
+     "MAC: uygulama ucu; IP: yerel bağlantı arayüzü; port: ağlar arası hedef",
+     "MAC: yerel bağlantı arayüzü; IP: ağlar arası hedef; port: taşıma hizmetini kullanan uygulama ucu",
+     "MAC: ağlar arası hedef; IP: uygulama ucu; port: yerel bağlantı arayüzü",
+     "MAC: yerel bağlantı arayüzü; IP: uygulama ucu; port: ağlar arası hedef",
+     "MAC: uygulama ucu; IP: ağlar arası hedef; port: yerel bağlantı arayüzü"
+    ],
+    "a": 1,
+    "k": "Üç adres üç farklı soruya cevap verir:\n\n**MAC:** Bu yerel bağlantıda sıradaki arayüz hangisi? Her atlamada değişir.\n**IP:** Paket hangi makineye gidiyor? Uçtan uca aynı kalır.\n**Port:** O makinedeki hangi uygulama?",
+    "r": "MAC bu adım, IP hedef makine, port içindeki uygulama.",
+    "s": "Yerel → MAC, ağlar arası → IP, uygulama ucu → port. Bu eşleşme yalnız B'de tam.",
+    "p": 87
+   },
+   {
+    "t": "Arızayı daraltmak",
+    "q": "Web sunucusunun IP adresine ping yanıtlıyor. Tarayıcı sayfayı açmıyor ve kayıtta DNS sorgusu görülüyor, yanıt görünmüyor. Sonraki adım için en savunulabilir seçim hangisidir?",
+    "o": [
+     "Ping başarılı olduğundan bütün ağ hizmetlerini sağlam kabul etmek",
+     "DNS yanıtı görünmediği için sunucunun kesin kapalı olduğunu ilan etmek",
+     "Hiç başka kanıt toplamadan Ethernet kablosunu arızalı kabul etmek",
+     "DNS hedefini ve iki yönü kontrol ederek servis/yol/kayıt olasılıklarını ayırmak",
+     "TCP portunu değiştirmeyi tek çözüm kabul etmek"
+    ],
+    "a": 3,
+    "k": "Web sayfası açılana kadar birkaç bağımsız adım vardır: ad çözme (DNS), IP'ye ulaşma, TCP bağlantısı, HTTP.\n\nHer test yalnız **kendi adımını** kanıtlar. Ping IP'ye ulaşıldığını gösterir, DNS'in çalıştığını göstermez. Yanıtın görünmemesinin de birden çok nedeni olabilir: servis, yol ya da eksik kayıt.",
+    "r": "Tek belirtiden kesin hüküm verme, ayırt eden kontrolü yap.",
+    "s": "Sorun DNS adımında görünüyor. D o adımı iki yönde kontrol edip olasılıkları ayırır. Diğerleri tek gözlemden kesin sonuç çıkarır.",
+    "p": 89
+   }
+  ]
+ },
+ {
+  "d": 3,
+  "name": "Sinyaller ve kanal kapasitesi",
+  "qs": [
+   {
+    "t": "Veri ve fiziksel temsil",
+    "q": "0101 verisi bir bağlantıda elektriksel işaretle, başka bir bağlantıda ışıkla taşınıyor. Hangisi doğrudur?",
+    "o": [
+     "Veri yalnız elektriksel işaretle taşınabilir.",
+     "Fiziksel ortam değişince bitler mutlaka değişir.",
+     "Aynı veri farklı fiziksel işaretlerle temsil edilebilir.",
+     "Işıkla taşınan veri mutlaka analog veridir.",
+     "Alıcının bilgiyi çıkarması için fiziksel işarete gerek yoktur."
+    ],
+    "a": 2,
+    "k": "**Veri** taşınan içeriktir (0101). **Sinyal** onu taşıyan fiziksel değişimdir: gerilim, ışık, radyo dalgası.\n\nAynı içerik farklı sinyallerle taşınabilir. Bakırda gerilim yüksek/düşük, fiberde ışık açık/kapalı olur, bitler değişmez.",
+    "r": "Veri içerik, sinyal taşıyıcı biçim.",
+    "s": "0101 kabloda da fiberde de 0101'dir. “Yalnız” ve “mutlaka” diyen şıklar veriyi tek bir fiziksel biçime bağlar.",
+    "p": 33
+   },
+   {
+    "t": "Periyot ve frekans",
+    "q": "Grafikte iki ardışık tepe arasında 1 ms var. Bu sinyalin frekansı kaç Hz’dir?",
+    "o": [
+     "100 Hz",
+     "1000 Hz",
+     "10 Hz",
+     "500 Hz",
+     "2000 Hz"
+    ],
+    "a": 1,
+    "k": "**Periyot (T)**, bir çevrimin süresidir: tepeden tepeye. **Frekans (f)**, saniyedeki çevrim sayısıdır.\n\n**f = 1 ÷ T**\n\nT milisaniye verildiyse kolayı: f = 1000 ÷ T(ms). Dalganın yüksekliği frekansı etkilemez.",
+    "x": "Farklı sayılarla örnek\nT = 4 ms\nf = 1000 ÷ 4 = 250 Hz",
+    "r": "f = 1000 ÷ ms.",
+    "s": "1000 ÷ 1 = 1000 Hz. Grafikte 2 ms boyunca iki çevrim var, bu da aynı sonucu verir.",
+    "p": 35
+   },
+   {
+    "t": "Bant genişliği",
+    "q": "Bir sinyalin belirtilen frekans aralığı 100 Hz’den 900 Hz’e uzanıyor. Bu aralığın bant genişliği nedir?",
+    "o": [
+     "100 Hz",
+     "500 Hz",
+     "900 Hz",
+     "800 Hz",
+     "1000 Hz"
+    ],
+    "a": 3,
+    "k": "Bant genişliği, frekans aralığının **uzunluğudur**:\n\n**B = üst sınır − alt sınır**\n\nÜst sınırın kendisi bant genişliği değildir. Aralığın nerede durduğu ile ne kadar geniş olduğu ayrı bilgilerdir.",
+    "x": "Farklı sayılarla örnek\n300 Hz – 3400 Hz\nB = 3400 − 300 = 3100 Hz",
+    "r": "Üstten altı çıkar.",
+    "s": "900 − 100 = 800 Hz. 900 diyen (C) yalnız üst sınırı, 1000 diyen (E) toplamı almıştır.",
+    "p": 37
+   },
+   {
+    "t": "Baud ve bit hızı",
+    "q": "Dört fiziksel seviye 00, 01, 10 ve 11 ile eşleniyor. Saniyede 1000 sembol gönderiliyorsa bit hızı nedir?",
+    "o": [
+     "2000 bit/s",
+     "1000 bit/s",
+     "4000 bit/s",
+     "500 bit/s",
+     "8000 bit/s"
+    ],
+    "a": 0,
+    "k": "**Baud**, saniyedeki sembol sayısıdır. Bir sembol birden çok bit taşıyabilir.\n\nÖnce sembol başına biti bul: seçenek sayısı 2'nin kaçıncı kuvveti? Sonra çarp:\n\n**bit hızı = sembol hızı × sembol başına bit**",
+    "x": "Farklı sayılarla örnek\n8 seviye → 2³ → 3 bit\n1000 sembol/s × 3 = 3000 bit/s",
+    "r": "Seviye sayısıyla değil, bit sayısıyla çarp.",
+    "s": "4 seviye = 2 bit. 1000 × 2 = 2000 bit/s. 4000, doğrudan 4 ile çarpma hatasıdır (C).",
+    "p": 39
+   },
+   {
+    "t": "Sinyal ve kanal bandı",
+    "q": "Sinyal 0–4 kHz aralığında. Kanal yalnız 20–24 kHz aralığını geçiriyor. İki aralığın genişliği de 4 kHz olduğuna göre hangi yorum doğrudur?",
+    "o": [
+     "Genişlikler eşit olduğu için sinyal doğrudan uygundur.",
+     "Sinyalin genliğini büyütmek frekanslarını 20–24 kHz’e taşır.",
+     "Kanalın geçirdiği frekansların konumu önemsizdir.",
+     "Bit etiketlerini değiştirmek tek başına frekans yerleşimini düzeltir.",
+     "Genişlik yanında frekans konumu da uygun olmalıdır."
+    ],
+    "a": 4,
+    "k": "Sinyalin kanaldan geçmesi için iki koşul gerekir:\n\n**Genişlik:** kanal en az sinyal kadar geniş olmalı.\n**Konum:** sinyalin frekansları kanalın geçirdiği aralığın içinde olmalı.\n\nKonum tutmuyorsa sinyal **modülasyonla** uygun frekansa taşınır. Genliği büyütmek frekansı değiştirmez.",
+    "r": "Hem genişlik hem yer tutmalı.",
+    "s": "İkisi de 4 kHz geniş, ama 0–4 ile 20–24 hiç çakışmıyor. Genişlik tek başına yetmez.",
+    "p": 41
+   },
+   {
+    "t": "Güç oranı ve dB",
+    "q": "Giriş gücü 10 mW, çıkış gücü 1 mW. Çıkış/giriş oranı ve bu değişimin dB değeri hangisidir?",
+    "o": [
+     "10 ve +10 dB",
+     "0,1 ve +10 dB",
+     "0,1 ve −10 dB",
+     "−0,1 ve −10 dB",
+     "1 ve 0 dB"
+    ],
+    "a": 2,
+    "k": "Oranı bul, sonra dB'ye çevir:\n\n**oran = çıkış ÷ giriş**\n**dB = 10 × log₁₀(oran)**\n\nKolay yol: her 10 kat **+10 dB**, her onda bir **−10 dB**. Oran 1'den küçükse dB eksi çıkar. Oranın kendisi eksi olmaz.",
+    "r": "Azaldıysa dB eksi, oran 0 ile 1 arasında.",
+    "s": "1 ÷ 10 = 0,1 ve bu onda bir demektir: −10 dB. A oranı ters almış, D oranı eksi yazmış. Güç oranı eksi olamaz.",
+    "p": 43
+   },
+   {
+    "t": "Zayıflama ve biçim bozulması",
+    "q": "Gri çizgi giriş, renkli çizgi çıkıştır. Hangi çıkışta yalnız genlik küçülmüş ve dalga biçimi korunmuştur?",
+    "o": [
+     "Yalnız I",
+     "Yalnız II",
+     "Yalnız III",
+     "I ve II",
+     "I, II ve III"
+    ],
+    "a": 0,
+    "k": "Sinyal yolda üç şekilde bozulur:\n\n**Zayıflama:** Boyu küçülür, **biçimi aynı kalır**.\n**Biçim bozulması (distorsiyon):** Dalganın şekli değişir.\n**Gürültü:** Üzerine rastgele titreşim eklenir.\n\nÇıkışı yukarı doğru esnettiğini düşün. Girişin aynısı oluyorsa yalnız zayıflamadır.",
+    "r": "Aynı şekil, daha küçük = zayıflama.",
+    "s": "I her noktada aynı oranda küçülmüş. II'de tepelerin şekli değişmiş, III'e gürültü binmiş.",
+    "p": 45
+   },
+   {
+    "t": "SNR ve dB gösterimi",
+    "q": "Aynı alıcı ve aynı bantta sinyal gücü 10 mW, gürültü gücü 0,1 mW. Doğrusal SNR ve dB gösterimi hangisidir?",
+    "o": [
+     "SNR = 10; 10 dB",
+     "SNR = 100; 20 dB",
+     "SNR = 20; 100 dB",
+     "SNR = 0,01; −20 dB",
+     "SNR = 100; 100 dB"
+    ],
+    "a": 1,
+    "k": "**SNR**, sinyal gücünün gürültü gücüne oranıdır. İki yazımı vardır:\n\n**Doğrusal:** sinyal ÷ gürültü\n**dB:** 10 × log₁₀(oran)\n\nOran 10'un kuvvetiyse sıfırları say, 10 ile çarp.",
+    "x": "Farklı sayılarla örnek\nSinyal 50 mW, gürültü 0,05 mW\nOran: 50 ÷ 0,05 = 1000\ndB: üç sıfır → 30 dB",
+    "r": "Böl, sıfırları say, 10 ile çarp.",
+    "s": "10 ÷ 0,1 = 100, iki sıfır → 20 dB. E doğru oranı dB ile karıştırır: 100 kat, 100 dB değildir.",
+    "p": 47
+   },
+   {
+    "t": "Nyquist ideal sınırı",
+    "q": "İdeal, gürültüsüz alçak geçiren kanalın bandı 2 kHz; seviye sayısı 4. Uygun darbeler ve karar zamanları için Nyquist bit hızı sınırı nedir?",
+    "o": [
+     "2 kbit/s",
+     "4 kbit/s",
+     "6 kbit/s",
+     "16 kbit/s",
+     "8 kbit/s"
+    ],
+    "a": 4,
+    "k": "Nyquist, **gürültüsüz** ideal kanalın bit hızı sınırıdır:\n\n**hız = 2 × B × log₂(L)**\n\nB bant genişliği, L seviye sayısı. log₂(L), sembol başına bit demektir: 2 → 1, 4 → 2, 8 → 3, 16 → 4.",
+    "x": "Farklı sayılarla örnek\nB = 3 kHz, L = 8\n2 × 3 × 3 = 18 kbit/s",
+    "r": "2 × bant × sembol başına bit.",
+    "s": "2 × 2 kHz × 2 bit = 8 kbit/s. Baştaki 2'yi unutan 4 bulur (B), 2 bit yerine 4 seviyeyle çarpan 16 bulur (D).",
+    "p": 49
+   },
+   {
+    "t": "Shannon kapasitesi",
+    "q": "Dersin ideal gürültü modelinde bant 2 kHz, doğrusal SNR = 7. Shannon kapasitesi nedir?",
+    "o": [
+     "6 kbit/s",
+     "4 kbit/s",
+     "7 kbit/s",
+     "8 kbit/s",
+     "14 kbit/s"
+    ],
+    "a": 0,
+    "k": "Shannon, **gürültülü** kanalın kapasitesidir:\n\n**C = B × log₂(1 + SNR)**\n\nSNR burada **doğrusal** olmalı, dB değil. Önce 1 ekle, sonra 2'nin kaçıncı kuvveti olduğuna bak.",
+    "x": "Farklı sayılarla örnek\nB = 3 kHz, SNR = 15\n1 + 15 = 16 = 2⁴ → 4\nC = 3 × 4 = 12 kbit/s",
+    "r": "1 ekle, 2'nin kuvvetini bul, bantla çarp.",
+    "s": "1 + 7 = 8 = 2³. 2 kHz × 3 = 6 kbit/s. 14 diyen (E) log almadan 2 × 7 yapmıştır.",
+    "p": 51
+   },
+   {
+    "t": "İki sınırı yorumlama",
+    "q": "Dört seviyeli işaretlemenin ideal Nyquist sınırı 8 kbit/s, kanalın Shannon kapasitesi 6 kbit/s. Güvenilir net bilgi aktarımı için 7 kbit/s hedefi nasıl yorumlanır?",
+    "o": [
+     "8 kbit/s’nin altında olduğu için başarı garantidir.",
+     "İki sınır toplanır ve toplam sınır 14 kbit/s olur.",
+     "Seviye sayısı artırılınca aynı bant ve SNR’de kapasite mutlaka aşılır.",
+     "Hedef kapasiteyi aştığı için bu modelde desteklenmez.",
+     "Gerçek cihaz kesin olarak 6 kbit/s hızında çalışır."
+    ],
+    "a": 3,
+    "k": "İki sınır farklı şeyi söyler:\n\n**Nyquist:** Bu seviye sayısıyla gürültüsüz kanalda en çok ne olur?\n**Shannon:** Bu gürültüyle **ne yaparsan yap** aşılamayan sınır.\n\nİkisi toplanmaz. Güvenilir hız **küçük olanı** geçemez.",
+    "x": "Farklı sayılarla örnek\nNyquist 12, Shannon 9 kbit/s\nHedef 8 → olabilir (8 < 9)\nHedef 10 → olmaz (10 > 9)",
+    "r": "Hedefi iki sınırın küçüğüyle karşılaştır.",
+    "s": "Küçük sınır 6. 7 > 6 olduğu için desteklenmez. Nyquist'in altında olmak (A) yetmez.",
+    "p": 53
+   },
+   {
+    "t": "Yararlı aktarım hızı",
+    "q": "Bir saniyede seçilen katmanda toplam 1200 bit aktarılıyor. Bunun 1000 biti yeni yararlı uygulama verisi. Yararlı aktarım hızı (goodput) nedir?",
+    "o": [
+     "200 bit/s",
+     "1200 bit/s",
+     "2200 bit/s",
+     "2000 bit/s",
+     "1000 bit/s"
+    ],
+    "a": 4,
+    "k": "**Throughput**, birim zamanda geçen her şeyi sayar. **Goodput** yalnızca **yeni ve yararlı** uygulama verisini sayar.\n\nBaşlıklar ve yeniden gönderimler goodput'a girmez.",
+    "x": "Farklı sayılarla örnek\n1 saniyede 5000 bit geçti\n700 bit başlık, 300 bit tekrar\nGoodput: 4000 bit/s",
+    "r": "Goodput = yalnız işe yarayan bit.",
+    "s": "Yararlı olan 1000 bit, süre 1 saniye: 1000 bit/s. 1200 toplamdır (B), 200 ise yararlı olmayan kısımdır (A).",
+    "p": 55
+   },
+   {
+    "t": "Paketin tamamının varışı",
+    "q": "Başlık dahil 1000 baytlık paket, 1 Mbit/s hızındaki tek bağlantıdan gönderiliyor. Yol 1000 km, yayılma hızı 2×10⁸ m/s. İşleme ve kuyruk yok. İlk bitin çıkışından son bitin varışına kaç ms geçer?",
+    "o": [
+     "5 ms",
+     "8 ms",
+     "13 ms",
+     "16 ms",
+     "26 ms"
+    ],
+    "a": 2,
+    "k": "Paketin tamamı, **son bit** varınca varmış olur. Son bit önce hatta çıkmayı bekler (iletim), sonra yolu gider (yayılma):\n\n**iletim = bit sayısı ÷ hız**\n**yayılma = mesafe ÷ yayılma hızı**\n**toplam = iletim + yayılma**\n\nKolaylık: 1 Mbit/s = 1000 bit/ms, 2×10⁸ m/s = 200 km/ms.",
+    "x": "Farklı sayılarla örnek\n500 bayt, 1 Mbit/s, 400 km\nİletim: 4000 ÷ 1000 = 4 ms\nYayılma: 400 ÷ 200 = 2 ms\nToplam 6 ms",
+    "r": "İkisini ayrı hesapla, topla.",
+    "s": "İletim 8000 ÷ 1000 = 8 ms, yayılma 1000 ÷ 200 = 5 ms, toplam 13 ms. 5 ve 8 şıkları tek parçayı bulanlar içindir.",
+    "p": 57
+   },
+   {
+    "t": "Bit hızını artırmanın etkisi",
+    "q": "Aynı 1000 baytlık paket ve aynı yol korunuyor. Bağlantı hızı 1 Mbit/s’den 2 Mbit/s’ye çıkıyor. Önceden 8 ms iletim ve 5 ms yayılma vardı. Yeni süreler sırasıyla hangisidir?",
+    "o": [
+     "8 ms ve 5 ms",
+     "4 ms ve 2,5 ms",
+     "8 ms ve 2,5 ms",
+     "4 ms ve 5 ms",
+     "5 ms ve 4 ms"
+    ],
+    "a": 3,
+    "k": "İki süre farklı şeylere bağlıdır:\n\n**İletim:** paket boyu ve **bit hızı**. Hız iki katına çıkarsa süre yarıya iner.\n**Yayılma:** mesafe ve ortam. Bit hızından **etkilenmez**.\n\nDaha hızlı hat, bitleri yolda hızlandırmaz. Onları hatta daha çabuk koyar.",
+    "x": "Farklı sayılarla örnek\nİletim 6 ms, yayılma 3 ms\nHız 2 katına çıktı\nYeni: iletim 3 ms, yayılma 3 ms",
+    "r": "Hız artınca yalnız iletim kısalır.",
+    "s": "İletim 8 ÷ 2 = 4 ms, yayılma aynı: 5 ms. B ikisini de yarıya indirmiş, C yanlış olanı indirmiş.",
+    "p": 59
+   },
+   {
+    "t": "Kuyruk gecikmesi",
+    "q": "Bir paket gönderilmeye hazır. Çıkış hattında önceki paket gönderildiği için sırasını bekliyor. Bu bekleme hangi kavramla açıklanır?",
+    "o": [
+     "İşleme gecikmesi",
+     "Kuyruk gecikmesi",
+     "İletim süresi",
+     "Yayılma süresi",
+     "Kanal kapasitesi"
+    ],
+    "a": 1,
+    "k": "Bir düğümde ve hatta dört gecikme vardır:\n\n**İşleme:** başlığı okuyup karar verme.\n**Kuyruk:** çıkış meşgulken sıra bekleme.\n**İletim:** kendi bitlerini hatta koyma.\n**Yayılma:** bitlerin yolda gitmesi.",
+    "r": "Başkasını bekliyorsan kuyruk, kendi bitlerin çıkıyorsa iletim.",
+    "s": "Paket hazır, ama önündeki paket gidiyor: sıra bekliyor, yani kuyruk gecikmesi. Kendi bitleri çıkmaya başlayınca iletim başlar.",
+    "p": 61
+   }
+  ]
+ },
+ {
+  "d": 4,
+  "name": "Dijital iletim",
+  "qs": [
+   {
+    "t": "NRZ-L dalgasını okuma",
+    "q": "NRZ-L sözleşmesi: 0 = +1 V, 1 = −1 V. Grafikteki dört bit aralığı hangi veriyi gösterir?",
+    "o": [
+     "1001",
+     "0101",
+     "0110",
+     "0011",
+     "1100"
+    ],
+    "a": 2,
+    "k": "**NRZ-L**'de bitin değeri doğrudan **seviyededir** (L = level). Her aralığa ayrı bak, seviyeyi soruda verilen kuralla çevir.\n\nDikkat: bu derste + seviye 0, − seviye 1'dir. Alışkanlıkla ters okuma. Seviye iki aralık boyunca değişmezse iki aynı bit vardır.",
+    "x": "Farklı örnek (aynı kural)\n−  +  +  −  +\n1  0  0  1  0",
+    "r": "Yüksek 0, alçak 1. Aralık aralık oku.",
+    "s": "+, −, −, + → 0, 1, 1, 0. Kuralı ters uygulayan 1001 bulur (A).",
+    "p": 77
+   },
+   {
+    "t": "NRZ-I durum takibi",
+    "q": "Önceki seviye +1 V. NRZ-I’de 1, bit başında seviyeyi tersler; 0 korur. 1010 için dört aralığın seviyeleri sırasıyla hangisidir?",
+    "o": [
+     "+ + − −",
+     "− − + +",
+     "− + − +",
+     "+ − + −",
+     "− − − −"
+    ],
+    "a": 1,
+    "k": "**NRZ-I**'da değer seviyede değil, **değişimdedir** (I = invert).\n\n**1:** bit başında seviyeyi ters çevir.\n**0:** olduğu gibi bırak.\n\nBaşlangıç seviyesinden yola çık, her bitte bir önceki sonuca bak.",
+    "x": "Farklı örnek: önceki seviye +, veri 0110\n0 → koru  +\n1 → çevir −\n1 → çevir +\n0 → koru  +",
+    "r": "1 çevirir, 0 korur.",
+    "s": "Başlangıç +. 1 → −, 0 → −, 1 → +, 0 → +. Sonuç − − + +.",
+    "p": 79
+   },
+   {
+    "t": "Manchester ve saat ipucu",
+    "q": "Grafikte bit sınırları tam sayılarda. Manchester kodlamada her bit için görülen ortak özellik hangisidir?",
+    "o": [
+     "Her bit +1 V seviyesinde başlar.",
+     "Her bit sınırında mutlaka geçiş vardır.",
+     "Bir bit boyunca gerilim hiç değişmez.",
+     "Her bitin ortasında geçiş vardır.",
+     "İki yarım aralık iki bağımsız veri bitidir."
+    ],
+    "a": 3,
+    "k": "**Manchester**'da her bit iki yarıya bölünür ve yarılar birbirinin tersidir:\n\n**0:** önce +, sonra −\n**1:** önce −, sonra +\n\nBu yüzden **ortada mutlaka** geçiş olur ve alıcı saatini buna göre ayarlar. Bit **sınırında** ise geçiş olabilir de olmayabilir de.",
+    "r": "Orta kesin, sınır belki.",
+    "s": "0,5 / 1,5 / 2,5 / 3,5 noktalarının hepsinde geçiş var. 2 noktasında ise yok, bu yüzden B yanlış.",
+    "p": 81
+   },
+   {
+    "t": "Uzun düz bölüm ve zamanlama",
+    "q": "Alıcı ile vericinin saatleri biraz farklı ilerliyor. Uzun süre seviyenin değişmemesi alıcıyı neden zorlayabilir?",
+    "o": [
+     "Bit sınırlarını düzeltmeye yardımcı geçişler azalır.",
+     "Bir bit otomatik olarak iki bite dönüşür.",
+     "Düz sinyalde her zaman daha fazla geçiş bulunur.",
+     "Alıcı artık zamana ihtiyaç duymadan okuyabilir.",
+     "Bütün 0 bitleri kendiliğinden 1 olur."
+    ],
+    "a": 0,
+    "k": "Alıcı bitleri kendi saatine göre okur. İki saat hiçbir zaman tam aynı değildir. Sinyaldeki her **geçiş** alıcıya “bit sınırı burada” der ve saatini düzeltmesini sağlar.\n\nSeviye uzun süre değişmezse düzeltme fırsatı kalmaz, küçük fark birikir ve alıcı yanlış anda okur.",
+    "r": "Geçiş = saat ayarı. Geçiş yoksa kayma birikir.",
+    "s": "Uzun düz bölümde geçiş azalır, saat düzeltilemez. Bitlerin kendisi değişmez (B, E), sorun okuma anındadır.",
+    "p": 83
+   },
+   {
+    "t": "AMI darbe sırası",
+    "q": "AMI’de 0 sıfır gerilimdir; 1 darbeleri sırayla + ve − olur. Önceki sıfır olmayan darbe −1 V ise 1011 nasıl temsil edilir?",
+    "o": [
+     "+ 0 + +",
+     "− 0 + −",
+     "+ + − +",
+     "0 + 0 0",
+     "+ 0 − +"
+    ],
+    "a": 4,
+    "k": "**AMI**'de üç seviye vardır:\n\n**0:** sıfır gerilim.\n**1:** darbe. Darbeler **sırayla** + ve − olur.\n\nÖnceki darbenin işaretine bak, ilk 1 onun tersidir. Aradaki 0'lar sırayı bozmaz.",
+    "x": "Farklı örnek: önceki darbe +, veri 1101\n1 → −\n1 → +\n0 → 0\n1 → −",
+    "r": "Her 1 bir öncekinin tersi, 0 sayılmaz.",
+    "s": "Önceki −, ilk 1 → +. 0 → 0. Sonraki 1 → −, son 1 → +. Sonuç + 0 − +.",
+    "p": 85
+   },
+   {
+    "t": "4B/5B eşleme",
+    "q": "Verilen eşlemeler: 0000 → 11110 ve 0001 → 01001. Giriş 0000 | 0001 ise çıkış bitleri hangisidir?",
+    "o": [
+     "0000 | 0001",
+     "01001 | 11110",
+     "11110 | 01001",
+     "11110 | 11110",
+     "01001 | 01001"
+    ],
+    "a": 2,
+    "k": "**4B/5B** her 4 bitlik grubu tablodaki 5 bitlik koda çevirir. Amaç uzun sıfır dizilerini önlemektir.\n\nYapılacak iş tabloya bakmaktır: grupları sırayla al, karşılığını yaz, sırayı **değiştirme**.",
+    "x": "Farklı örnek\n0010 → 10100\n0011 → 10101\nGiriş 0011 | 0010\nÇıkış 10101 | 10100",
+    "r": "Grubu bul, karşılığını yaz, sıra aynı.",
+    "s": "0000 → 11110, 0001 → 01001. Sıra korunur: 11110 | 01001. B grupların sırasını ters çevirmiştir.",
+    "p": 87
+   },
+   {
+    "t": "4B/5B yararlı payı",
+    "q": "4B/5B ile 4 kaynak biti için toplam 5 bit gönderiliyor. Gönderilen toplam içindeki kaynak verinin payı nedir?",
+    "o": [
+     "%80",
+     "%25",
+     "%20",
+     "%100",
+     "%125"
+    ],
+    "a": 0,
+    "k": "Yararlı pay, **gönderilen toplamın** ne kadarının veri olduğudur:\n\n**pay = veri biti ÷ toplam bit**\n\nEk yük oranı ise ek bit ÷ veri bitidir. Paydaya neyi koyduğuna dikkat et.",
+    "x": "Farklı örnek: 64B/66B\n64 ÷ 66 = %97",
+    "r": "Payda gönderilen toplam.",
+    "s": "4 ÷ 5 = %80. %25, ek bitin veriye oranıdır (1 ÷ 4); %20 ek bitin toplama oranıdır (1 ÷ 5).",
+    "p": 89
+   },
+   {
+    "t": "Örnekleme",
+    "q": "Sürekli dalganın üzerindeki noktalar eşit zaman aralıklarında seçiliyor. Şekilde yapılan işlem hangisidir?",
+    "o": [
+     "Değerleri temsil seviyelerine yuvarlamak",
+     "Belirli anlardaki sinyal değerlerini seçmek",
+     "Her değere iki bitlik etiket vermek",
+     "Her bayta başlangıç biti eklemek",
+     "Sinyalin bütün frekanslarını kaldırmak"
+    ],
+    "a": 1,
+    "k": "PCM üç adımdır:\n\n1. **Örnekleme:** belirli **anlardaki** değerleri al. (zaman ekseni)\n2. **Kuantalama:** değeri en yakın **seviyeye** yuvarla. (gerilim ekseni)\n3. **Kodlama:** seviyeye **bit etiketi** ver.\n\nŞekilde hangisinin olduğunu anlamak için neyin seçildiğine bak: an mı, seviye mi, bit mi?",
+    "r": "An → örnekleme, seviye → kuantalama, bit → kodlama.",
+    "s": "Noktalar eşit zaman aralıklarında alınıyor: örnekleme. A kuantalama, C kodlamadır.",
+    "p": 91
+   },
+   {
+    "t": "Örnekleme hızı seçimi",
+    "q": "En yüksek frekansı 3 kHz olan bant sınırlı bir sinyal için hangi hız, en yüksek frekansın iki katlık kuramsal eşiğinin üzerindedir?",
+    "o": [
+     "1 bin örnek/s",
+     "3 bin örnek/s",
+     "4 bin örnek/s",
+     "5 bin örnek/s",
+     "8 bin örnek/s"
+    ],
+    "a": 4,
+    "k": "Dalgayı kaybetmeden geri kurabilmek için yeterince sık örneklemek gerekir:\n\n**örnekleme hızı > 2 × en yüksek frekans**\n\nÖnce eşiği hesapla, sonra eşiğin **üstündeki** şıkkı seç.",
+    "x": "Farklı sayılarla örnek\nEn yüksek 5 kHz\nEşik: 2 × 5 = 10 bin örnek/s\n12 bin yeter, 9 bin yetmez",
+    "r": "En yüksek frekansın iki katından fazla.",
+    "s": "2 × 3 = 6 bin. Bunu aşan tek şık 8 bin. 5 bin yakın görünür ama eşiğin altındadır.",
+    "p": 93
+   },
+   {
+    "t": "Kuantalama",
+    "q": "Ölçülen değer 2,2 V. Şekildeki temsil seviyelerinden en yakını seçilirse hangi değer kullanılır?",
+    "o": [
+     "2,5 V",
+     "2,2 V",
+     "1,5 V",
+     "3,5 V",
+     "0,5 V"
+    ],
+    "a": 0,
+    "k": "**Kuantalama**, ölçülen değeri izin verilen seviyelerden **en yakınına** çeker. Ölçülen değerin kendisi seviye değilse kullanılamaz.\n\nİki komşu seviyeye uzaklığı hesapla, küçük olanı seç. Aradaki fark kuantalama hatasıdır.",
+    "x": "Farklı örnek: seviyeler 0, 1, 2, 3 V\nÖlçülen 1,6 V\n1'e uzaklık 0,6; 2'ye uzaklık 0,4\nSeçilen 2 V",
+    "r": "Uzaklıkları karşılaştır, yakını al.",
+    "s": "2,5'e uzaklık 0,3; 1,5'e uzaklık 0,7. Seçilen 2,5 V. 2,2 bir temsil seviyesi değildir (B).",
+    "p": 95
+   },
+   {
+    "t": "PCM bit hızı",
+    "q": "Tek kanalda saniyede 8000 örnek alınıyor; her örnek 8 bitle kodlanıyor. Sıkıştırma ve ek yük olmadan ham PCM hızı nedir?",
+    "o": [
+     "8 kbit/s",
+     "16 kbit/s",
+     "32 kbit/s",
+     "64 kbit/s",
+     "128 kbit/s"
+    ],
+    "a": 3,
+    "k": "**PCM hızı = saniyedeki örnek × örnek başına bit**\n\nSonuç bit/s çıkar, kbit/s için 1000'e böl. Birden çok kanal varsa kanal sayısıyla da çarpılır.",
+    "x": "Farklı sayılarla örnek\n44 100 örnek/s, 16 bit\n44 100 × 16 = 705 600 bit/s\n= 705,6 kbit/s",
+    "r": "Örnek × bit.",
+    "s": "8000 × 8 = 64 000 bit/s = 64 kbit/s. 8 kbit/s, bitle çarpmayı unutanların sonucudur (A).",
+    "p": 97
+   },
+   {
+    "t": "Delta modülasyonunda karar",
+    "q": "Önceki tahmin 1 V; mevcut giriş 1,2 V. Yukarı adım 1, aşağı adım 0 ile gösteriliyor. Verilecek karar hangisidir?",
+    "o": [
+     "Aşağı adım, bit 1",
+     "Tahmini koru, bit 0",
+     "Aşağı adım, bit 0",
+     "Tahmini koru, bit 1",
+     "Yukarı adım, bit 1"
+    ],
+    "a": 4,
+    "k": "**Delta modülasyonu** değerin kendisini değil, yalnızca yönünü gönderir. Giriş, **önceki tahminle** karşılaştırılır:\n\n**Giriş büyükse:** bir adım yukarı, bit **1**.\n**Giriş küçükse:** bir adım aşağı, bit **0**.\n\n“Olduğu gibi kal” seçeneği yoktur.",
+    "x": "Farklı örnek\nTahmin 3 V, giriş 2,4 V\nGiriş küçük → aşağı adım, bit 0",
+    "r": "Giriş tahminden büyükse 1, küçükse 0.",
+    "s": "1,2 > 1, yukarı adım ve bit 1. B ve D'deki “tahmini koru” bu yöntemde yoktur.",
+    "p": 99
+   },
+   {
+    "t": "Paralel ve seri aktarım",
+    "q": "Her veri yolu bir saat aralığında 1 bit taşıyor. Dört yollu paralel ve tek yollu seri aktarım aynı saatle çalışırsa bir aralıkta sırasıyla kaç bit taşır?",
+    "o": [
+     "1 ve 4",
+     "4 ve 4",
+     "4 ve 1",
+     "1 ve 1",
+     "8 ve 4"
+    ],
+    "a": 2,
+    "k": "**Paralel:** her yol aynı anda 1 bit taşır. Bir saat aralığında yol sayısı kadar bit gider.\n**Seri:** tek yol vardır, bir aralıkta 1 bit gider.\n\nCevapta sıraya dikkat et: soru önce hangisini soruyor?",
+    "x": "Farklı örnek: 8 yollu paralel ve seri\nBir aralıkta 8 bit ve 1 bit",
+    "r": "Bir aralıkta bit sayısı = yol sayısı.",
+    "s": "Önce paralel: 4 yol, 4 bit. Sonra seri: 1 bit. A sırayı ters vermiştir.",
+    "p": 101
+   },
+   {
+    "t": "UART 8N1 çerçevesi",
+    "q": "8N1 aktarımda bir bayt için 1 başlangıç, 8 veri ve 1 duruş biti gönderiliyor; parite biti yok. Çerçeve kaç bit süresi kaplar?",
+    "o": [
+     "8",
+     "9",
+     "11",
+     "10",
+     "16"
+    ],
+    "a": 3,
+    "k": "Asenkron aktarımda her bayt tek başına paketlenir. **8N1** adı bütün düzeni anlatır:\n\n**8:** veri biti\n**N:** parite yok (No parity)\n**1:** duruş biti\n\nBaşlangıç biti adda yazmaz ama **her zaman** vardır.",
+    "x": "Farklı örnek: 8E1 (çift parite var)\n1 başlangıç + 8 veri + 1 parite + 1 duruş = 11",
+    "r": "Adda yazmayan başlangıç bitini unutma.",
+    "s": "1 + 8 + 1 = 10. Başlangıcı ya da duruşu unutan 9 bulur (B), parite ekleyen 11 bulur (C).",
+    "p": 103
+   },
+   {
+    "t": "UART yararlı veri hızı",
+    "q": "8N1’de 8 veri biti toplam 10 bit süresinde taşınıyor. Hat hızı 1000 bit/s ve çerçeveler arasında ek boşluk yoksa yararlı veri hızı nedir?",
+    "o": [
+     "1000 bit/s",
+     "800 bit/s",
+     "100 bit/s",
+     "1250 bit/s",
+     "80 bit/s"
+    ],
+    "a": 1,
+    "k": "Hattın hızı bütün bitleri sayar, yararlı hız yalnız veri bitlerini:\n\n**yararlı hız = hat hızı × veri biti ÷ çerçeve biti**\n\nYararlı hız hat hızından her zaman küçüktür.",
+    "x": "Farklı sayılarla örnek: 8E1, 2200 bit/s\nÇerçeve 11 bit, veri 8 bit\n2200 × 8 ÷ 11 = 1600 bit/s",
+    "r": "Hızı, verinin çerçevedeki payıyla çarp.",
+    "s": "1000 × 8 ÷ 10 = 800 bit/s. 1250, oranı ters çevirme hatasıdır (D); 100 ise saniyedeki çerçeve sayısıdır (C).",
+    "p": 105
+   }
+  ]
+ },
+ {
+  "d": 5,
+  "name": "Taşıyıcıyla iletim",
+  "qs": [
+   {
+    "t": "Taşıyıcı frekansı",
+    "q": "Bir taşıyıcı 2 kHz frekansta salınıyor. Bu bilgi tek başına neyi söyler?",
+    "o": [
+     "Her sembolde iki bit taşındığını",
+     "Saniyede 2000 bit gönderildiğini",
+     "Dalganın saniyede 2000 çevrim yaptığını",
+     "Kanalın 2 kHz genişliğinde olduğunu",
+     "Alıcının bütün bitleri doğru okuduğunu"
+    ],
+    "a": 2,
+    "k": "**Hertz**, saniyedeki tam çevrim sayısıdır. Taşıyıcı frekansı yalnızca dalganın ne kadar hızlı salındığını söyler.\n\nŞunları tek başına **söylemez**: kaç bit gittiği (sembol hızı ve bit eşlemesi gerekir), kanalın ne kadar geniş olduğu, alımın doğru olduğu.",
+    "x": "Farklı örnek\n3 Hz → saniyede 3 çevrim",
+    "r": "Hz = saniyede çevrim, bit değil.",
+    "s": "2 kHz = saniyede 2000 çevrim. B çevrimi bit sanır, D frekansı bant genişliğiyle karıştırır.",
+    "p": 36
+   },
+   {
+    "t": "Bant genişliği",
+    "q": "200–300 kHz arasını geçiren bir kanalın bant genişliği kaçtır?",
+    "o": [
+     "50 kHz",
+     "100 kHz",
+     "200 kHz",
+     "250 kHz",
+     "300 kHz"
+    ],
+    "a": 1,
+    "k": "Kanal bir frekans aralığını geçirir.\n\n**Bant genişliği = üst − alt**\n**Merkez = (üst + alt) ÷ 2**\n\nŞıklarda ikisi de bulunur. Hangisinin sorulduğuna bak.",
+    "x": "Farklı sayılarla örnek: 500–650 kHz\nGenişlik: 650 − 500 = 150 kHz\nMerkez: (650 + 500) ÷ 2 = 575 kHz",
+    "r": "Genişlik fark, merkez ortalama.",
+    "s": "300 − 200 = 100 kHz. 250 kHz merkezdir (D), 200 ve 300 yalnızca sınırlardır.",
+    "p": 38
+   },
+   {
+    "t": "Sembolün bit etiketi",
+    "q": "Dört farklı sembol seçeneği, 00, 01, 10 ve 11 olarak etiketleniyor. Bir sembol kaç bit taşır?",
+    "o": [
+     "2 bit",
+     "1 bit",
+     "4 bit",
+     "8 bit",
+     "16 bit"
+    ],
+    "a": 0,
+    "k": "n bitle 2ⁿ farklı etiket yazılır. Tersinden: seçenek sayısı 2'nin kaçıncı kuvvetiyse sembol o kadar bit taşır.\n\nEtikete bakmak da yeter: etiket kaç haneliyse o kadar bit.",
+    "x": "Farklı örnekler\n2 seçenek → 1 bit\n8 seçenek → 3 bit\n16 seçenek → 4 bit",
+    "r": "Seçenek = 2ⁿ, n = bit.",
+    "s": "4 = 2², sembol başına 2 bit. Etiketler de iki haneli. 4 bit diyen (C) seçenek sayısını bit sanmıştır.",
+    "p": 40
+   },
+   {
+    "t": "Baud ve bit/s",
+    "q": "Sembol hızı 1000 baud olan bir sistemde her sembol 2 bit taşıyor. Ek yük yoksa bit hızı kaçtır?",
+    "o": [
+     "500 bit/s",
+     "1000 bit/s",
+     "1500 bit/s",
+     "2000 bit/s",
+     "4000 bit/s"
+    ],
+    "a": 3,
+    "k": "**Baud** saniyedeki sembol, **bit/s** saniyedeki bittir:\n\n**bit hızı = baud × sembol başına bit**\n\nSembol başına 1 bit varsa ikisi eşittir, fazlaysa bit hızı daha büyüktür.",
+    "x": "Farklı sayılarla örnek\n600 baud, sembol başına 3 bit\n600 × 3 = 1800 bit/s",
+    "r": "Baud × bit.",
+    "s": "1000 × 2 = 2000 bit/s. 500, çarpmak yerine bölenlerin sonucudur (A).",
+    "p": 42
+   },
+   {
+    "t": "OOK dalgasını okumak",
+    "q": "OOK eşlemesinde 0 kapalı, 1 açık taşıyıcıdır. Şekildeki dört eşit aralık hangi bit dizisini gösterir?",
+    "o": [
+     "1010",
+     "0011",
+     "1100",
+     "1111",
+     "0101"
+    ],
+    "a": 4,
+    "k": "**OOK** (on-off keying) en basit genlik kodudur: taşıyıcı ya açıktır ya kapalı.\n\n**Dalga varsa 1**, **düz çizgi varsa 0**.\n\nHer aralığa sırayla bak. Bir aralıkta kaç çevrim olduğu önemli değildir, yalnızca var ya da yok.",
+    "x": "Farklı örnek\ndalga, dalga, düz, dalga\n1 1 0 1",
+    "r": "Dalga 1, düz 0.",
+    "s": "Düz, dalga, düz, dalga → 0101. Kuralı ters uygulayan 1010 bulur (A).",
+    "p": 44
+   },
+   {
+    "t": "Alıcı eşiği",
+    "q": "OOK alıcısında genlik tahmini 0,5’ten küçükse 0, büyükse 1 seçiliyor. 0,2 gözlemi hangi kararı verir?",
+    "o": [
+     "1 biti",
+     "0 biti",
+     "İki bit birden",
+     "Taşıyıcı frekansı 0,2 Hz olur",
+     "Sembol süresi iki kat olur"
+    ],
+    "a": 1,
+    "k": "Gürültü yüzünden alıcı tam 0 ya da tam 1 genliği görmez. Bu yüzden arada bir **eşik** koyar:\n\n**eşiğin altı → 0**\n**eşiğin üstü → 1**\n\nEşiğe uzaklığı kararı değiştirmez, yalnızca hangi yanda kaldığı önemlidir.",
+    "x": "Farklı örnek (eşik 0,5)\n0,8 → 1\n0,4 → 0",
+    "r": "Eşiğin hangi yanında?",
+    "s": "0,2 < 0,5, karar 0 biti. D ve E genlik değerini frekans ya da süre sanır.",
+    "p": 46
+   },
+   {
+    "t": "FSK ton aralığı",
+    "q": "BFSK’de 0 için 2 kHz, 1 için 4 kHz ton kullanılıyor. İki ton arasındaki frekans farkı kaçtır?",
+    "o": [
+     "0 kHz",
+     "1 kHz",
+     "3 kHz",
+     "2 kHz",
+     "6 kHz"
+    ],
+    "a": 3,
+    "k": "**BFSK** iki ton kullanır: biri 0, biri 1. Sorulabilecek üç değer:\n\n**Ton aralığı:** iki tonun farkı.\n**Merkez:** iki tonun ortalaması.\n**Sapma:** merkezden bir tona uzaklık, yani aralığın yarısı.",
+    "x": "Farklı sayılarla örnek: 5 kHz ve 8 kHz\nAralık: 3 kHz\nMerkez: 6,5 kHz\nSapma: 1,5 kHz",
+    "r": "Fark mı, orta mı, yarım mı? Soruyu iyi oku.",
+    "s": "4 − 2 = 2 kHz. 3 kHz merkezdir (C), 1 kHz tek yönlü sapmadır (B), 6 toplamdır (E).",
+    "p": 48
+   },
+   {
+    "t": "BPSK",
+    "q": "BPSK’nin iki karşıt sembolünü ayıran özellik hangisidir?",
+    "o": [
+     "Sembol süresinin rastgele değişmesi",
+     "Taşıyıcının tamamen kapanması",
+     "Ortak referansa göre faz seçimi",
+     "Taşıyıcı frekansının iki katına çıkması",
+     "Her sembolün dört bit taşıması"
+    ],
+    "a": 2,
+    "k": "Her yöntem dalganın **tek bir özelliğini** değiştirir:\n\n**ASK:** genlik. **FSK:** frekans. **PSK:** faz.\n\nBPSK'de iki sembol vardır ve fazları 180° terstir: biri tepeden giderken öbürü çukurdan gider. Alıcı bunu anlamak için **ortak bir referansa** bakar.",
+    "r": "PSK'nin P'si phase, yani faz.",
+    "s": "BPSK'de değişen fazdır. B OOK'yi, D frekans değiştiren bir yöntemi, E 16-QAM'i anlatır.",
+    "p": 50
+   },
+   {
+    "t": "QPSK gruplaması",
+    "q": "QPSK’de her sembol 2 bit taşır. 00101101 dizisi kaç sembol aralığı kullanır?",
+    "o": [
+     "4",
+     "2",
+     "6",
+     "8",
+     "16"
+    ],
+    "a": 0,
+    "k": "Sembol başına n bit varsa diziyi n'erli grupla. Her grup bir sembol aralığıdır:\n\n**sembol sayısı = bit sayısı ÷ sembol başına bit**",
+    "x": "Farklı örnek: 110100\n11 | 01 | 00\n6 ÷ 2 = 3 sembol",
+    "r": "Bitleri ikişer ayır, grupları say.",
+    "s": "00 | 10 | 11 | 01 → 4 sembol. 8 bitleri sayar (D), 16 çarpar (E).",
+    "p": 52
+   },
+   {
+    "t": "I/Q düzlemi",
+    "q": "Bir takımyıldızındaki (I,Q)=(1,1) noktası neyi gösterir?",
+    "o": [
+     "Arka arkaya gönderilen iki ayrı sembolü",
+     "Bir saniye ve bir hertz değerlerini",
+     "İki farklı taşıyıcı frekansını",
+     "Kesin olarak iki watt gücü",
+     "Aynı sembolün iki referans katsayısını"
+    ],
+    "a": 4,
+    "k": "Takımyıldızı bir zaman grafiği **değildir**. Her nokta **tek bir sembolü** gösterir.\n\n**I** ekseni birinci referansın, **Q** ekseni ondan çeyrek çevrim kaymış ikinci referansın katsayısıdır. İkisi aynı anda gönderilir ve toplanır.",
+    "x": "Farklı örnek: (3, −1)\nI katsayısı 3, Q katsayısı −1\nyine tek sembol",
+    "r": "Bir nokta = bir sembol, iki katsayı.",
+    "s": "(1,1) aynı sembolün I ve Q değerleridir. A iki ayrı sembol sanır; B, C ve D eksenlere yanlış birim verir.",
+    "p": 54
+   },
+   {
+    "t": "16-QAM",
+    "q": "16-QAM’de her eksende dört seviye, toplam 16 nokta vardır. Her sembol kaç bitlik etiket taşıyabilir?",
+    "o": [
+     "1 bit",
+     "2 bit",
+     "3 bit",
+     "4 bit",
+     "16 bit"
+    ],
+    "a": 3,
+    "k": "QAM adındaki sayı, takımyıldızındaki **nokta sayısıdır**. Sembol başına bit bunun 2 tabanındaki kuvvetidir.",
+    "x": "Farklı örnek: 64-QAM\n8 × 8 = 64 nokta = 2⁶\nSembol başına 6 bit",
+    "r": "Nokta sayısı = 2ⁿ, n = bit.",
+    "s": "16 = 2⁴, 4 bit. 16 diyen (E) nokta sayısını bit sanır, 2 diyen (B) yalnız bir ekseni saymıştır.",
+    "p": 56
+   },
+   {
+    "t": "16-QAM eşlemesi",
+    "q": "Her eksende 00: −3, 01: −1, 11: +1, 10: +3 eşlemesi kullanılıyor. İlk iki bit I, son iki bit Q ise 1101 hangi noktayı seçer?",
+    "o": [
+     "(−1,+1)",
+     "(+3,−1)",
+     "(+1,−1)",
+     "(+1,+1)",
+     "(−3,−1)"
+    ],
+    "a": 2,
+    "k": "16-QAM'de 4 bit ikiye bölünür:\n\n**ilk iki bit → I** (yatay)\n**son iki bit → Q** (düşey)\n\nHer çifti verilen tablodan ayrı ayrı çevir. Tablonun sırasına dikkat et: 11, +1'dir; +3 olan 10'dur.",
+    "x": "Farklı örnek: 0010\n00 → I = −3\n10 → Q = +3\nNokta (−3, +3)",
+    "r": "İkiye böl, önce I sonra Q.",
+    "s": "11 → +1 (I), 01 → −1 (Q): (+1, −1). A ikisinin yerini değiştirmiştir.",
+    "p": 58
+   },
+   {
+    "t": "AM bant genişliği",
+    "q": "Mesaj bant genişliği 5 kHz olan normal çift yan bant AM sinyalinin toplam bant genişliği kaçtır?",
+    "o": [
+     "5 kHz",
+     "10 kHz",
+     "15 kHz",
+     "20 kHz",
+     "100 kHz"
+    ],
+    "a": 1,
+    "k": "Çift yan bantlı AM'de mesaj, taşıyıcının **iki yanına** birer kopya olarak yerleşir: biri altta, biri üstte.\n\n**AM bandı = 2 × mesaj bandı**\n\nTaşıyıcının frekansı bu genişliği değiştirmez.",
+    "x": "Farklı sayılarla örnek\nMesaj 3 kHz\nAM bandı: 2 × 3 = 6 kHz",
+    "r": "AM: iki yan bant, 2 ile çarp.",
+    "s": "2 × 5 = 10 kHz. 5 kHz yalnız tek yan bandı sayar (A).",
+    "p": 60
+   },
+   {
+    "t": "FM bant kestirimi",
+    "q": "Carson yaklaşımı: yaklaşık bant = 2 × (sapma + mesaj bandı). Sapma 10 kHz, mesaj bandı 5 kHz ise sonuç nedir?",
+    "o": [
+     "Yaklaşık 30 kHz",
+     "Yaklaşık 10 kHz",
+     "Yaklaşık 15 kHz",
+     "Yaklaşık 20 kHz",
+     "Yaklaşık 50 kHz"
+    ],
+    "a": 0,
+    "k": "FM'nin yaklaşık bandı **Carson** kuralıyla bulunur. Formül soruda verilmiş:\n\n**bant = 2 × (sapma + mesaj bandı)**\n\nÖnce parantez, sonra 2 ile çarpma.",
+    "x": "Farklı sayılarla örnek\nSapma 20 kHz, mesaj 4 kHz\n2 × (20 + 4) = 48 kHz",
+    "r": "Topla, sonra ikiye katla.",
+    "s": "2 × (10 + 5) = 30 kHz. 15 diyen (C) ikiyle çarpmayı, 20 diyen (D) mesaj bandını unutmuştur.",
+    "p": 62
+   },
+   {
+    "t": "PM’nin temel ilişkisi",
+    "q": "PM’de analog mesajın değeri doğrudan hangi özelliği belirler?",
+    "o": [
+     "Saniyedeki paket sayısını",
+     "Taşıyıcının genliğini",
+     "Bit sayısını",
+     "Kanalın fiziksel uzunluğunu",
+     "Taşıyıcının referansa göre faz kaymasını"
+    ],
+    "a": 4,
+    "k": "Analog modülasyonda mesaj, taşıyıcının bir özelliğine yazılır:\n\n**AM:** genlik\n**FM:** frekans\n**PM:** faz, yani referansa göre kayma\n\nHarfin kendisi cevabı söyler: A(mplitude), F(requency), P(hase).",
+    "r": "PM'nin P'si phase, yani faz.",
+    "s": "PM'de mesaj fazı belirler. B AM'nin tanımıdır.",
+    "p": 64
+   }
+  ]
+ },
+ {
+  "d": 6,
+  "name": "Çoğullama ve yayılı spektrum",
+  "qs": [
+   {
+    "t": "FDM",
+    "q": "Üç sinyal aynı anda farklı frekans bölgelerinde taşınıyor. Hangi çoğullama ilkesi uygulanıyor?",
+    "o": [
+     "TDM",
+     "Dolgu biti ekleme",
+     "FDM",
+     "Çerçeve eşzamanlama",
+     "Veri sıkıştırma"
+    ],
+    "a": 2,
+    "k": "Çoğullama, bir hattı birden çok akışa paylaştırır. Neyin bölündüğüne bak:\n\n**FDM:** frekans bölünür. Herkes aynı anda, ayrı frekansta.\n**TDM:** zaman bölünür. Herkes aynı hatta, sırayla.\n**WDM:** FDM'nin ışıktaki karşılığı, ayrı dalga boyları.",
+    "r": "Aynı anda + ayrı frekans = FDM.",
+    "s": "Aynı anda ve farklı frekans bölgelerinde: FDM. TDM'de sinyaller aynı anda değil, sırayla gider.",
+    "p": 97
+   },
+   {
+    "t": "Koruma bandı",
+    "q": "Beş kanal yan yana yerleştiriliyor. Yalnız komşu kanallar arasında koruma bandı bırakılıyor. Kaç iç koruma aralığı gerekir?",
+    "o": [
+     "2",
+     "3",
+     "5",
+     "6",
+     "4"
+    ],
+    "a": 4,
+    "k": "**Koruma bandı**, komşu kanallar birbirine karışmasın diye bırakılan boşluktur. Yalnız araya konuyorsa sayısı kanaldan **bir eksiktir**.\n\nBeş parmağın arasındaki boşlukları düşün: parmak sayısından bir az.",
+    "x": "Farklı sayılarla örnek\n3 kanal → 2 ara boşluk",
+    "r": "Ara boşluk = kanal − 1.",
+    "s": "5 − 1 = 4. 6 diyen (D) dış kenarları da saymıştır, ama soru yalnız iç aralıkları istiyor.",
+    "p": 99
+   },
+   {
+    "t": "Bant hesabı",
+    "q": "Beş kanalın her biri 100 kHz, dört iç koruma aralığının her biri 10 kHz. Dış pay yok. Toplam bant kaç kHz?",
+    "o": [
+     "540",
+     "500",
+     "510",
+     "550",
+     "600"
+    ],
+    "a": 0,
+    "k": "Toplam bant iki kalemden oluşur:\n\n**kanallar = kanal sayısı × genişlik**\n**boşluklar = (kanal − 1) × koruma genişliği**\n\nİkisini topla. “Dış pay yok” demek, kenarlara boşluk ekleme demektir.",
+    "x": "Farklı sayılarla örnek\n3 kanal × 50 kHz = 150\n2 boşluk × 5 kHz = 10\nToplam 160 kHz",
+    "r": "Kanallar + (kanal − 1) boşluk.",
+    "s": "5 × 100 + 4 × 10 = 540 kHz. 550 beş boşluk sayar (D), 500 boşlukları unutur (B).",
+    "p": 101
+   },
+   {
+    "t": "WDM",
+    "q": "Farklı dalga boylarındaki ışıkların tek fiberde taşınmasını hangi yöntem tanımlar?",
+    "o": [
+     "FDM’nin yalnız zaman paylaşımı",
+     "WDM",
+     "Senkron TDM",
+     "İstatistiksel TDM",
+     "Dolgu biti ekleme"
+    ],
+    "a": 1,
+    "k": "Işıkta frekans yerine çoğunlukla **dalga boyu (wavelength)** denir. Farklı dalga boyları, yani renkler, aynı fiberde karışmadan gider. Uçta bir ayırıcı onları yeniden böler.\n\nAdı da buradan gelir: **W**avelength **D**ivision **M**ultiplexing.",
+    "r": "Işık + dalga boyu = WDM.",
+    "s": "Fiberde farklı dalga boyları WDM'dir. C ve D zaman paylaşır, E hız uydurmak için eklenen bittir.",
+    "p": 103
+   },
+   {
+    "t": "Çerçeve",
+    "q": "Bir TDM düzeninde A, B, C için birer zaman dilimi var. Bir çerçeve hangisidir?",
+    "o": [
+     "Yalnız A’ya ait tek dilim",
+     "A’nın bir saniyedeki bütün bitleri",
+     "A, B ve C dilimlerinin bir tam turu",
+     "Bağlantının tüm ömrü",
+     "Bir frekans koruma aralığı"
+    ],
+    "a": 2,
+    "k": "**Zaman dilimi**, bir kaynağa verilen tek paydır. **Çerçeve**, her kaynağın birer dilim aldığı **tam turdur**.\n\nTur bitince aynı sıra baştan başlar.",
+    "x": "Farklı örnek: iki kaynak\nA B | A B | A B\nHer “A B” bir çerçeve",
+    "r": "Dilim bir kişinin payı, çerçeve bir tur.",
+    "s": "A, B, C dilimlerinin bir turu bir çerçevedir. A şıkkı tek dilimi anlatır.",
+    "p": 105
+   },
+   {
+    "t": "TDM bit hızı",
+    "q": "Üç kaynak 1000 bit/s üretiyor. Her çerçeve her kaynaktan 1 bit alıyor. Ek bit yok. Çıkış hızı kaç bit/s?",
+    "o": [
+     "1000",
+     "1500",
+     "2000",
+     "6000",
+     "3000"
+    ],
+    "a": 4,
+    "k": "TDM'de çıkış, bütün girişleri yetiştirmek zorundadır. Ek bit yoksa:\n\n**çıkış hızı = kaynak sayısı × kaynak hızı**\n\nÇerçeveden de bulunur: çerçeve/s × çerçevedeki bit.",
+    "x": "Farklı sayılarla örnek\n4 kaynak × 800 bit/s\n800 çerçeve/s × 4 bit = 3200 bit/s",
+    "r": "Girişlerin toplamı.",
+    "s": "3 × 1000 = 3000 bit/s. 1000 çerçeve hızıdır, bit hızı değil (A).",
+    "p": 107
+   },
+   {
+    "t": "Bayt ve çerçeve",
+    "q": "Dört kaynak 100 bayt/s üretiyor. Her çerçeve her kaynaktan 1 bayt alıyor. Gerekli çerçeve hızı kaç çerçeve/s?",
+    "o": [
+     "100",
+     "25",
+     "400",
+     "800",
+     "3200"
+    ],
+    "a": 0,
+    "k": "Çerçeve hızını **tek bir kaynağa** bakarak bul: o kaynağın verisi yetişmeli.\n\n**çerçeve/s = kaynağın bayt/s'si ÷ çerçevede ona düşen bayt**\n\nKaynak sayısı çerçevenin boyunu büyütür, çerçeve **sayısını** değiştirmez.",
+    "x": "Farklı sayılarla örnek\nKaynak 60 bayt/s, çerçevede 2 bayt\n60 ÷ 2 = 30 çerçeve/s",
+    "r": "Çerçeve hızı kaynak sayısına bağlı değil.",
+    "s": "100 ÷ 1 = 100 çerçeve/s. 400 saniyedeki toplam bayt (C), 3200 toplam bit hızıdır (E).",
+    "p": 109
+   },
+   {
+    "t": "Ek yük",
+    "q": "Bir çerçevede 4 veri biti ve 1 eşzamanlama biti var. Faydalı veri bitlerinin toplam gönderilen bitlere oranı nedir?",
+    "o": [
+     "%20",
+     "%25",
+     "%50",
+     "%80",
+     "%100"
+    ],
+    "a": 3,
+    "k": "Çerçevenin bir kısmı veri, bir kısmı eşzamanlama gibi ek bittir:\n\n**verim = veri biti ÷ toplam bit**\n\nPaydada **toplam** vardır. Ek biti veriye bölersen başka bir oran bulursun.",
+    "x": "Farklı örnek\n9 veri + 1 ek = 10 bit\n9 ÷ 10 = %90",
+    "r": "Veri ÷ toplam.",
+    "s": "4 ÷ (4 + 1) = %80. %25, 1 ÷ 4 yapanların sonucudur (B); %20 ek bitin payıdır (A).",
+    "p": 111
+   },
+   {
+    "t": "İstatistiksel TDM",
+    "q": "B kaynağı susarken A ve C’de veri var. İstatistiksel TDM’nin temel davranışı hangisidir?",
+    "o": [
+     "B’ye ait boş yeri her durumda korur.",
+     "Tüm kaynakları durdurur.",
+     "Verisi olan kaynaklara o anda yer ayırır.",
+     "Bütün gecikmeleri sıfırlar.",
+     "Her koşulda %90 verim sağlar."
+    ],
+    "a": 2,
+    "k": "**Senkron TDM:** herkesin dilimi sabittir. Susan kaynağın dilimi boş gider.\n**İstatistiksel TDM:** dilim yalnızca **o anda verisi olana** verilir. Boşluk olmaz.\n\nBedeli: dilimin kime ait olduğu sıradan anlaşılmaz, bu yüzden adres eklenir. Yoğunlukta kuyruk da oluşur.",
+    "r": "İstatistiksel = verisi olana yer.",
+    "s": "B susunca yer A ve C'ye gider. A senkron TDM'nin davranışıdır. D ve E olmayan garantiler verir.",
+    "p": 113
+   },
+   {
+    "t": "FHSS",
+    "q": "Bir verici zamanla 3, 1, 4, 2 frekans kanallarını seçiyor. Hangi mekanizma gösteriliyor?",
+    "o": [
+     "FHSS",
+     "Sabit FDM payı",
+     "Bayt iç içe yerleştirme",
+     "DSSS chip eşlemesi",
+     "Dolgu biti ekleme"
+    ],
+    "a": 0,
+    "k": "**FHSS** (frequency hopping): verici kısa süre bir kanalda kalır, sonra başkasına **atlar**. Sıra önceden bellidir.\n\n**DSSS:** kanal değişmez. Her bit uzun bir chip dizisine yayılır.\n**FDM:** herkesin kanalı sabittir.",
+    "r": "Kanal zamanla değişiyorsa FHSS.",
+    "s": "3, 1, 4, 2 diye kanal değişiyor: frekans atlama. DSSS'te kanal değil, bit dizisi değişir.",
+    "p": 115
+   },
+   {
+    "t": "Kod ve zaman",
+    "q": "FHSS göndericisi ve alıcısı aynı atlama listesini biliyor. Alıcı bir aralık geriden geliyorsa ne eksiktir?",
+    "o": [
+     "Daha fazla kullanıcı biti",
+     "Optik fiber",
+     "Doğru zaman hizalaması",
+     "Baytın tanımı",
+     "Daha büyük adres alanı"
+    ],
+    "a": 2,
+    "k": "FHSS'de buluşmak için iki şey gerekir:\n\n**Aynı liste:** hangi kanallar, hangi sırayla.\n**Aynı an:** listenin neresindeyiz.\n\nListe doğru olsa da alıcı bir adım gerideyse gönderici başka kanaldayken dinler, buluşamazlar.",
+    "x": "Farklı örnek: liste 2, 4, 1, 3\nGönderici: 2 4 1 3\nAlıcı:     – 2 4 1\nHiçbir aralıkta aynı kanal yok",
+    "r": "Doğru kod + doğru zaman.",
+    "s": "Liste aynı, eksik olan zaman hizalaması. Diğer şıkların atlamayla ilgisi yok.",
+    "p": 117
+   },
+   {
+    "t": "Dar bantlı bozucu",
+    "q": "Sıra 3, 1, 4, 2 ve bozucu sürekli kanal 3’te. Bu dört aralığın kaçında frekans çakışması var?",
+    "o": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "1"
+    ],
+    "a": 4,
+    "k": "Dar bantlı bozucu tek bir kanalı kirletir. FHSS yalnızca **o kanala uğradığı** aralıklarda etkilenir, sonra kaçar.\n\nYapılacak iş saymaktır: listede bozucunun kanalı kaç kez geçiyor?",
+    "x": "Farklı örnek\nSıra 1, 2, 4, 2; bozucu kanal 2'de\n2 iki kez geçiyor → 2 çakışma",
+    "r": "Listede bozucunun kanalını say.",
+    "s": "3, 1, 4, 2 içinde 3 bir kez geçer: 1 çakışma. Bozucu hep açık olsa da diğer üç aralık temizdir.",
+    "p": 119
+   },
+   {
+    "t": "DSSS eşlemesi",
+    "q": "Kod 1011. Kural: 0 için kodun kendisi, 1 için tersi. Veri biti 1 için hangi chip dizisi gönderilir?",
+    "o": [
+     "1011",
+     "0100",
+     "1111",
+     "0000",
+     "1101"
+    ],
+    "a": 1,
+    "k": "**DSSS**'de her veri biti bir **chip dizisiyle** gönderilir. Kural soruda verilmiş:\n\n**0:** kodun kendisi\n**1:** kodun tersi (her hane çevrilir)\n\nBu, kodla XOR'lamakla aynıdır.",
+    "x": "Farklı örnek: kod 1100\n0 → 1100\n1 → 0011",
+    "r": "0 aynen, 1 tersi.",
+    "s": "1011'in her hanesi çevrilir: 0100. A, 0 biti için gönderilen dizidir. E tersi değil, ters sırasıdır.",
+    "p": 121
+   },
+   {
+    "t": "Chip hızı",
+    "q": "Veri hızı 1000 bit/s, yayma çarpanı 4 chip/bit. Chip hızı kaç chip/s?",
+    "o": [
+     "4000",
+     "250",
+     "1000",
+     "2000",
+     "8000"
+    ],
+    "a": 0,
+    "k": "**Chip**, bitin yayılmış küçük parçasıdır. Her bit yayma çarpanı kadar chip'e dönüşür:\n\n**chip hızı = veri hızı × chip/bit**\n\nKullanıcının veri hızı değişmez, hatta giden küçük parçaların sayısı artar.",
+    "x": "Farklı sayılarla örnek\n2000 bit/s, 11 chip/bit\n2000 × 11 = 22 000 chip/s",
+    "r": "Bit hızı × çarpan.",
+    "s": "1000 × 4 = 4000 chip/s. 250 çarpmak yerine böler (B), 1000 veri hızının kendisidir (C).",
+    "p": 123
+   },
+   {
+    "t": "Bir chip hatası",
+    "q": "Doğru kodla işlemden sonra 0001 elde ediliyor. Bu dersteki basit çoğunluk kuralı hangi kararı verir?",
+    "o": [
+     "1, çünkü son işaret 1.",
+     "Belirsiz, çünkü her hata kararı engeller.",
+     "0, çünkü dört sonuçtan üçü 0.",
+     "01, çünkü iki farklı işaret var.",
+     "4, çünkü dört chip var."
+    ],
+    "a": 2,
+    "k": "Alıcı kodu geri uyguladığında hatasız bir bit, hep aynı işaretten oluşur: 0000 ya da 1111. Araya bir hata girerse **çoğunluk** karar verir.\n\nİşaretleri say, çok olanı seç. Eşitlik çıkarsa karar verilemez.",
+    "x": "Farklı örnek: 11011\nDört 1, bir 0 → karar 1",
+    "r": "Çoğunluk kazanır.",
+    "s": "0001: üç 0, bir 1 → karar 0. A yalnız son işarete bakar. B yanlış, tek hata çoğunluğu bozmaz.",
+    "p": 125
+   }
+  ]
+ },
+ {
   "d": 7,
   "name": "İletim ortamları",
   "qs": [
